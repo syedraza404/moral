@@ -18,6 +18,8 @@
 .influence-graph{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.68fr) minmax(0,1fr);gap:clamp(15px,4vw,64px);position:relative;align-items:stretch;padding:20px;background:linear-gradient(120deg,#e6ede5,#f2f4ed);border:1px solid #d4dfd3;border-radius:12px}
 .influence-graph canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .flow-lane,.flow-focus{position:relative;z-index:1;min-width:0}
+/* Balance unequal influence columns without changing the mobile stacked layout. */
+@media(min-width:621px){.influence-graph>.flow-lane{align-self:center}}
 .flow-lane h4{margin:0 0 4px;color:#173d34;font-size:1rem}
 .flow-lane h4 span{display:inline-block;padding:2px 8px;border-radius:12px;background:#dfe8da;font-size:.76rem;color:#3a5b4c}
 .flow-lane p{margin:0 0 10px}
