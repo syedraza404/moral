@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architectures of Morality — Moral Order Arena</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-deep: #0e241b;
+      --bg-table: #132e22;
+      --bg-panel: #173628;
+      --bg-card: #f6f1e4;
+      --brass: #c9a252;
+      --brass-dim: #8f7136;
+      --brass-glow: rgba(201, 162, 82, 0.35);
+      --ivory: #f4efe2;
+      --muted: #a6b9ae;
+      --crimson: #c84b4b;
+      --teal: #3598a6;
+      --emerald: #3fa36c;
+      --amber: #d98a36;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(201, 162, 82, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(53, 152, 166, 0.08), transparent 45%),
+        linear-gradient(180deg, #0b1e16 0%, #122b20 55%, #0d2118 100%);
+      color: var(--ivory);
+      min-height: 100vh;
+    }
+
+    .font-serif-editorial {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .brass-frame {
+      border: 1px solid rgba(201, 162, 82, 0.45);
+      box-shadow:
+        inset 0 0 0 1px rgba(201, 162, 82, 0.12),
+        0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .brass-btn {
+      background: linear-gradient(180deg, #dfc075 0%, #bd9342 100%);
+      color: #15251c;
+      border: 1px solid #f0d797;
+      box-shadow: 0 4px 14px rgba(201, 162, 82, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .brass-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 6px 18px rgba(201, 162, 82, 0.4);
+    }
+    .brass-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .game-card {
+      background: linear-gradient(180deg, #faf6ec 0%, #efe6d2 100%);
+      color: #1a261f;
+      border: 2px solid #c5b38c;
+      border-radius: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .game-card:hover:not(.card-used):not(.card-disabled) {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(201, 162, 82, 0.65);
+    }
+    .game-card.card-selected {
+      transform: translateY(-10px);
+      border-color: #e6be63;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(230, 190, 99, 0.55);
+    }
+    .game-card.card-used {
+      opacity: 0.36;
+      filter: grayscale(0.75);
+      cursor: not-allowed;
+    }
+    .game-card.card-disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .meter-track {
+      background: rgba(8, 19, 14, 0.8);
+      border: 1px solid rgba(201, 162, 82, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 11px;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stance-pill {
+      transition: all 0.15s ease;
+    }
+    .stance-pill.active {
+      background: rgba(201, 162, 82, 0.22);
+      border-color: #e0b960;
+      color: #fff6dc;
+      box-shadow: 0 0 0 1px rgba(224, 185, 96, 0.4);
+    }
+
+    .tradition-tab.active {
+      background: rgba(201, 162, 82, 0.2);
+      border-color: #e0b960;
+      color: #fff6dc;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: #173628;
+      border: 1px solid var(--brass);
+      color: var(--ivory);
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle grid texture for network arena */
+    .arena-surface {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(201, 162, 82, 0.08) 0%, rgba(12, 31, 23, 0.92) 70%),
+        linear-gradient(rgba(201, 162, 82, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 162, 82, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Top Brand Strip -->
+  <header class="bg-[#0b1f17] border-b border-[#c9a252]/35 px-4 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="font-serif-editorial text-lg tracking-wide text-[#f4efe2]">Syed Raza</span>
+        <span class="text-[#c9a252]/40 hidden sm:inline">|</span>
+        <span class="font-serif-editorial text-base sm:text-lg text-[#e6c473] tracking-wide">Architectures of Morality</span>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <span class="text-[#a6b9ae] hidden md:inline">Sociology of Morality · Moral Order</span>
+        <button id="btn-sound" type="button" class="px-2.5 py-1 rounded-md border border-[#c9a252]/35 bg-[#132e22] text-[#f4efe2] hover:border-[#c9a252] text-xs" title="Toggle synthesized audio">
+          SFX: On
+        </button>
+        <button id="btn-edit-traditions" type="button" class="px-2.5 py-1 rounded-md border border-[#c9a252]/45 bg-[#173628] text-[#f2d487] hover:border-[#e6c473] text-xs">
+          Edit Traditions
+        </button>
+        <button id="btn-copy-link" type="button" class="px-2.5 py-1 rounded-md border border-[#c9a252]/45 bg-[#173628] text-[#f4efe2] hover:border-[#e6c473] text-xs">
+          Copy Stateful Link
+        </button>
+        <button id="btn-reset" type="button" class="px-2.5 py-1 rounded-md border border-red-400/35 bg-red-950/35 text-red-200 hover:border-red-300 text-xs">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Game HUD Bar -->
+  <div class="bg-[#122b20]/90 border-b border-[#c9a252]/30 px-4 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Mode Toggle -->
+      <div class="flex items-center gap-1.5 bg-[#0b1c14] p-1 rounded-lg border border-[#c9a252]/35">
+        <button id="mode-solo" type="button" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition">
+          Solo Campaign
+        </button>
+        <button id="mode-seminar" type="button" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition">
+          Seminar Arena
+        </button>
+      </div>
+
+      <!-- Round Progress -->
+      <div class="flex items-center gap-2">
+        <span id="round-badge" class="px-3.5 py-1 rounded-full bg-[#1a3c2d] border border-[#c9a252]/65 font-serif-editorial text-sm text-[#f2d487] tracking-wider uppercase">
+          Round 1 / 4 · Baseline Stance
+        </span>
+      </div>
+
+      <!-- Seminar Timer -->
+      <div class="flex items-center gap-2 bg-[#0b1c14] px-3 py-1 rounded-lg border border-[#c9a252]/35">
+        <span class="text-[11px] uppercase tracking-wider text-[#a6b9ae]">Timer</span>
+        <span id="timer-display" class="font-mono text-sm font-semibold text-[#f2d487] min-w-[46px] text-center">12:00</span>
+        <button id="btn-timer-toggle" type="button" class="px-2 py-0.5 rounded bg-[#1d4231] hover:bg-[#27553f] text-xs text-[#f4efe2] border border-[#c9a252]/30">
+          Start
+        </button>
+        <button id="btn-timer-reset" type="button" class="px-1.5 py-0.5 rounded bg-[#142e22] hover:bg-[#1e4232] text-xs text-[#a6b9ae]">
+          ↺
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- Left / Center Stage (8 cols on desktop) -->
+    <section class="lg:col-span-8 flex flex-col gap-4">
+      <!-- Case Header & Vignette -->
+      <div class="brass-frame rounded-xl bg-[#143024]/95 p-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+          <div>
+            <div id="case-kicker" class="text-[11px] uppercase tracking-[0.16em] text-[#e0b960] font-semibold">
+              Case 01 · Analytical Domain: Moral Order
+            </div>
+            <h1 id="case-title" class="font-serif-editorial text-xl sm:text-2xl text-[#f7f2e6] mt-0.5">
+              The Quiet Whistleblower
+            </h1>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select id="case-select" aria-label="Select Case" class="text-xs px-2.5 py-1 rounded-md border border-[#c9a252]/45 bg-[#0f261c] text-[#f4efe2] focus:outline-none focus:border-[#e6c473]">
+              <option value="whistleblower">Case 01: Quiet Whistleblower</option>
+              <option value="campus">Case 02: Campus Honor Breach</option>
+            </select>
+            <button id="btn-open-rules" type="button" class="text-xs px-2.5 py-1 rounded-md border border-[#c9a252]/40 bg-[#0f261c] text-[#e6c473] hover:bg-[#1a3c2d]">
+              How to Play
+            </button>
+          </div>
+        </div>
+        <p id="case-narrative" class="text-xs sm:text-sm text-[#d6e2da] leading-relaxed">
+          A junior surgical nurse reports a respected senior attending surgeon for repeatedly skipping a mandatory pre-operative safety checklist. Hospital policy requires reporting—yet the next morning, her own surgical team freezes her out in the breakroom with averted gazes and total silence.
+        </p>
+      </div>
+
+      <!-- Interactive Social Network Arena Canvas -->
+      <div class="brass-frame rounded-xl arena-surface relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-[#0d2219]/80 border-b border-[#c9a252]/25 text-[11px]">
+          <span class="uppercase tracking-wider text-[#e6c473] font-semibold">Live Moral Network Board <span class="text-[#a6b9ae] font-normal normal-case">(Click any actor to inspect)</span></span>
+          <div class="flex flex-wrap items-center gap-3 text-[#c6d6cc]">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#e05252] inline-block"></span>Sanction</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#e0b960] inline-block"></span>Status</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#3fb0bf] inline-block"></span>Formal Rule</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#45b877] inline-block"></span>Solidarity</span>
+          </div>
+        </div>
+        <div id="canvas-wrap" class="relative w-full h-[300px] sm:h-[340px]">
+          <canvas id="network-canvas" class="block w-full h-full"></canvas>
+          <div id="board-event-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#0c2017]/95 border border-[#e6c473] text-xs sm:text-sm text-[#f7e3a8] shadow-lg text-center max-w-[90%]"></div>
+          <div id="actor-popover" class="hidden absolute bottom-3 right-3 max-w-xs rounded-xl bg-[#0b1f17]/95 border border-[#e6c473]/75 p-3 shadow-2xl text-xs">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <div>
+                <div id="actor-pop-role" class="text-[10px] uppercase tracking-wider text-[#e6c473] font-semibold"></div>
+                <div id="actor-pop-name" class="font-serif-editorial text-sm font-bold text-[#f7f2e6]"></div>
+              </div>
+              <button id="btn-close-actor" type="button" class="text-[#a6b9ae] hover:text-white px-1">✕</button>
+            </div>
+            <p id="actor-pop-quote" class="italic text-[#e8f0eb] leading-snug mb-1.5"></p>
+            <div id="actor-pop-pressure" class="text-[11px] text-[#b4c7bc]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playable Card Hand / Round Action Deck -->
+      <div class="brass-frame rounded-xl bg-[#132d21]/95 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 id="deck-title" class="font-serif-editorial text-base sm:text-lg text-[#f2d487]">
+              Shock Deck — Unlocks in Round 2
+            </h2>
+            <p id="deck-subtitle" class="text-xs text-[#a6b9ae]">
+              First lock in Round 1 baseline stances on the right to diagnose what holds this moral order together.
+            </p>
+          </div>
+          <span id="selected-card-pill" class="text-xs px-2.5 py-1 rounded-full bg-[#0c2017] border border-[#c9a252]/35 text-[#e6c473]">
+            Round 1: Baseline
+          </span>
+        </div>
+
+        <div id="card-hand" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Round Debrief Panel (collapsible in Seminar Arena!) -->
+      <div id="debrief-panel" class="hidden brass-frame rounded-xl bg-[#163426] p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs uppercase tracking-wider px-2 py-0.5 rounded bg-[#c9a252]/20 text-[#f2d487] border border-[#c9a252]/40 font-semibold">Sociological Debrief</span>
+            <h3 id="debrief-heading" class="font-serif-editorial text-base text-[#f7f2e6]"></h3>
+          </div>
+          <button id="btn-toggle-debrief" type="button" class="text-xs px-2.5 py-1 rounded border border-[#c9a252]/45 bg-[#0e2319] text-[#e6c473] hover:bg-[#1a3c2d]">
+            Hide Debrief
+          </button>
+        </div>
+        <div id="debrief-body" class="space-y-2.5 text-xs sm:text-sm text-[#dce7e0]"></div>
+      </div>
+    </section>
+
+    <!-- Right Sidebar HUD (4 cols on desktop) -->
+    <aside class="lg:col-span-4 flex flex-col gap-4">
+      <!-- Status Meters -->
+      <div class="brass-frame rounded-xl bg-[#143024]/95 p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-serif-editorial text-sm uppercase tracking-[0.14em] text-[#e6c473]">System Status Meters</h2>
+          <span id="equilibrium-tag" class="text-[11px] px-2 py-0.5 rounded bg-[#0c2017] border border-[#c9a252]/30 text-[#d8e3dc]">Informal Lock-In</span>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-[#e6efe9] font-medium">Norm Cohesion</span>
+              <span id="val-cohesion" class="font-mono font-semibold text-[#f2d487]">78%</span>
+            </div>
+            <div class="meter-track">
+              <div id="bar-cohesion" class="meter-fill bg-gradient-to-r from-[#b87b2d] to-[#f0c766]" style="width: 78%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-[#e6efe9] font-medium">Formal Legitimacy</span>
+              <span id="val-legitimacy" class="font-mono font-semibold text-[#66d0de]">34%</span>
+            </div>
+            <div class="meter-track">
+              <div id="bar-legitimacy" class="meter-fill bg-gradient-to-r from-[#246e7a] to-[#56c7d6]" style="width: 34%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-[#e6efe9] font-medium">Moral Courage</span>
+              <span id="val-courage" class="font-mono font-semibold text-[#f07d7d]">46%</span>
+            </div>
+            <div class="meter-track">
+              <div id="bar-courage" class="meter-fill bg-gradient-to-r from-[#9e3535] to-[#e66767]" style="width: 46%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tradition Role & Stance Console -->
+      <div class="brass-frame rounded-xl bg-[#143024]/95 p-4 flex-1 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="console-heading" class="font-serif-editorial text-sm uppercase tracking-[0.14em] text-[#e6c473]">
+            Tradition Stance Console
+          </h2>
+          <span id="mode-helper" class="text-[11px] text-[#a6b9ae]">Choose your faction</span>
+        </div>
+
+        <!-- Tradition Selector Tabs -->
+        <div id="tradition-tabs" class="grid grid-cols-2 gap-1.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Active Tradition Dossier -->
+        <div id="tradition-dossier" class="rounded-lg bg-[#0d2218] border border-[#c9a252]/30 p-3 text-xs space-y-1.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Stance / Prediction Picker -->
+        <div id="stance-box" class="space-y-2">
+          <div id="stance-prompt" class="text-xs font-semibold text-[#f2d487]"></div>
+          <div id="stance-options" class="grid grid-cols-1 gap-1.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Signature Intervention Toggle (Rounds 2-4) -->
+        <div id="intervention-box" class="hidden rounded-lg bg-[#193b2b] border border-[#c9a252]/40 p-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-[#e6c473] font-semibold">1x Tradition Trump Card</div>
+              <div id="intervention-name" class="text-xs font-semibold text-[#f7f2e6]"></div>
+              <div id="intervention-desc" class="text-[11px] text-[#bed0c5]"></div>
+            </div>
+            <button id="btn-toggle-intervention" type="button" class="shrink-0 px-2.5 py-1.5 rounded-md text-xs font-semibold border border-[#c9a252]/60 bg-[#0d2218] text-[#f2d487] hover:bg-[#244f3b]">
+              Arm Card
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Action CTA -->
+        <button id="btn-resolve" type="button" class="brass-btn w-full py-2.5 px-4 rounded-lg font-semibold text-sm tracking-wide uppercase mt-auto">
+          Lock Stance & Resolve Round 1 →
+        </button>
+      </div>
+
+      <!-- Tradition Scoreboard / Seminar Table Bets -->
+      <div class="brass-frame rounded-xl bg-[#143024]/95 p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 id="scoreboard-title" class="font-serif-editorial text-sm uppercase tracking-[0.14em] text-[#e6c473]">
+            Tradition Standings
+          </h2>
+          <button id="btn-open-autopsy" type="button" class="hidden text-xs px-2.5 py-1 rounded bg-[#c9a252]/20 border border-[#c9a252]/55 text-[#f2d487] hover:bg-[#c9a252]/30">
+            View Theory Autopsy
+          </button>
+        </div>
+        <div id="scoreboard-list" class="space-y-2 text-xs">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Theory Autopsy Modal -->
+  <div id="autopsy-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="brass-frame rounded-2xl bg-[#122b20] max-w-3xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-[#c9a252]/30 pb-3">
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.18em] text-[#e6c473] font-semibold">Game Complete · Case 01</div>
+          <h2 class="font-serif-editorial text-2xl text-[#f7f2e6]">Theory Autopsy: The Quiet Whistleblower</h2>
+        </div>
+        <button id="btn-close-autopsy" type="button" class="px-2.5 py-1 rounded border border-[#c9a252]/40 text-xs text-[#e6c473] hover:bg-[#1a3c2d]">Close</button>
+      </div>
+      <div id="autopsy-content" class="space-y-4 text-sm text-[#dde8e1]"></div>
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-[#c9a252]/25">
+        <button id="btn-copy-brief" type="button" class="px-3.5 py-2 rounded-lg border border-[#c9a252]/55 bg-[#193b2b] text-[#f2d487] text-xs sm:text-sm font-medium hover:bg-[#224d39]">
+          Copy Analytical Brief
+        </button>
+        <button id="btn-play-again" type="button" class="brass-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold">
+          Play Again / Switch Tradition
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="brass-frame rounded-2xl bg-[#122b20] max-w-xl w-full max-h-[85vh] overflow-y-auto p-5 space-y-3 text-sm text-[#dce7e0]">
+      <div class="flex items-center justify-between border-b border-[#c9a252]/30 pb-2.5">
+        <h2 class="font-serif-editorial text-xl text-[#f2d487]">How the Moral Order Arena Works</h2>
+        <button id="btn-close-rules" type="button" class="px-2.5 py-1 rounded border border-[#c9a252]/40 text-xs text-[#e6c473]">Close</button>
+      </div>
+      <p><strong>1. Choose Mode:</strong> In <strong>Solo Campaign</strong>, you play as one sociological tradition while the other three run as rival theorists. In <strong>Seminar Arena</strong>, split your room into 4 tables—click each tradition tab to lock in each table's stance before resolving the round.</p>
+      <p><strong>2. Round 1 (Baseline):</strong> Diagnose which social mechanism is keeping the surgical ward's silent ostracism intact before any shock hits.</p>
+      <p><strong>3. Rounds 2–4 (Shocks & Trump Cards):</strong> Select a <strong>Shock Card</strong> from the deck, lock in each tradition's prediction for how the moral order will react, and optionally arm a tradition's <strong>1x Signature Intervention</strong>. Effects are <strong>path-dependent</strong>—an HR Audit behaves differently before vs. after a Public Leak.</p>
+      <p><strong>4. Scoring & Theory Autopsy:</strong> Traditions score points for accurate predictions plus bonus points when their core mechanism drives the shift—and lose points when a shock hits their blind spot.</p>
+    </div>
+  </div>
+
+  <!-- Edit Traditions Modal -->
+  <div id="traditions-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="brass-frame rounded-2xl bg-[#122b20] max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 space-y-4 text-xs sm:text-sm text-[#dce7e0]">
+      <div class="flex items-center justify-between border-b border-[#c9a252]/30 pb-2.5">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.16em] text-[#e6c473] font-semibold">Customize Your Syllabus</div>
+          <h2 class="font-serif-editorial text-xl text-[#f7f2e6]">Edit Playable Traditions</h2>
+        </div>
+        <button id="btn-close-traditions" type="button" class="px-2.5 py-1 rounded border border-[#c9a252]/40 text-xs text-[#e6c473]">Close</button>
+      </div>
+      <p class="text-xs text-[#b8c9bf]">Rename any tradition or edit its analytical lens to match the exact traditions listed on your <em>Architectures of Morality</em> site. Changes save locally and encode into your Stateful Link.</p>
+      <div id="traditions-editor-fields" class="space-y-3"></div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#c9a252]/25">
+        <button id="btn-restore-traditions" type="button" class="px-3 py-1.5 rounded-lg border border-red-400/40 text-red-200 text-xs hover:bg-red-950/40">Restore Defaults</button>
+        <button id="btn-save-traditions" type="button" class="brass-btn px-4 py-1.5 rounded-lg text-xs font-semibold">Save Traditions</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      // ============================================================
+      // 1. SOCIOLOGICAL DATA MODEL (EASY TO CUSTOMIZE FOR SITE)
+      // ============================================================
+      const TRADITIONS = [
+        {
+          id: "durkheim",
+          name: "Durkheimian",
+          short: "Durkheim",
+          subtitle: "Moral Order & Ritual",
+          color: "#e6b95c",
+          lens: "Collective conscience, sacred/profane boundaries, rituals, and unit solidarity bind actors more strongly than written rules.",
+          blindSpot: "Underestimates how high-status insiders bend sacred norms without triggering peer outrage.",
+          baselinePick: "sanction",
+          trump: {
+            id: "ritual",
+            name: "Invoke Sacred Ritual",
+            desc: "Frame the safety checklist as a sacred duty to patients (+14 Cohesion, +16 Courage, softens ostracism).",
+            delta: { cohesion: 14, legitimacy: 6, courage: 16 },
+            note: "Durkheimian intervention re-sacralizes the pre-op huddle, turning compliance into collective honor."
+          }
+        },
+        {
+          id: "goffman",
+          name: "Goffmanian",
+          short: "Goffman",
+          subtitle: "Interaction & Face",
+          color: "#5bc0cf",
+          lens: "Moral order lives in micro-interactions: deference, demeanor, frontstage civility, and avoiding backstage embarrassment.",
+          blindSpot: "Underestimates formal bureaucratic enforcement once legal/HR machinery locks in.",
+          baselinePick: "status",
+          trump: {
+            id: "backstage",
+            name: "Expose Backstage",
+            desc: "Pull breakroom whispers into frontstage light (-18 Cohesion, +20 Courage, shatters silent freeze).",
+            delta: { cohesion: -18, legitimacy: 8, courage: 20 },
+            note: "Goffmanian intervention collapses the frontstage/backstage split, making silent exclusion embarrassing."
+          }
+        },
+        {
+          id: "lamont",
+          name: "Boundary-Work",
+          short: "Lamont",
+          subtitle: "Symbolic Boundaries",
+          color: "#d97777",
+          lens: "Groups police worthiness through moral boundaries—marking whistleblowers as disloyal outsiders to protect group honor.",
+          blindSpot: "Assumes in-group boundaries stay rigid even when external public scrutiny triggers reputational panic.",
+          baselinePick: "boundary",
+          trump: {
+            id: "redraw",
+            name: "Redraw Boundary",
+            desc: "Re-label reporting as 'true clinical professionalism' (+14 Legitimacy, +14 Courage, weakens closure).",
+            delta: { cohesion: -6, legitimacy: 14, courage: 14 },
+            note: "Boundary-Work intervention flips the stigma: skipping checklists—not reporting—becomes the outsider trait."
+          }
+        },
+        {
+          id: "zelizer",
+          name: "Moral Economy",
+          short: "Zelizer",
+          subtitle: "Relational Stakes",
+          color: "#58c287",
+          lens: "Moral obligations are negotiated through careers, patronage, evaluations, and material interdependence inside institutions.",
+          blindSpot: "Underestimates non-material emotional loyalty and identity attachments when incentives clash with solidarity.",
+          baselinePick: "stakes",
+          trump: {
+            id: "incentives",
+            name: "Align Incentives",
+            desc: "Tie unit bonuses & peer reviews to verified checklist compliance (+22 Legitimacy, -10 Cohesion).",
+            delta: { cohesion: -10, legitimacy: 22, courage: 10 },
+            note: "Moral Economy intervention rewires material stakes so protecting the senior surgeon becomes costly."
+          }
+        }
+      ];
+
+      const CASES = {
+        whistleblower: {
+          id: "whistleblower",
+          kicker: "Case 01 · Analytical Domain: Moral Order",
+          title: "The Quiet Whistleblower",
+          narrative: "A junior surgical nurse reports a respected senior attending surgeon for repeatedly skipping a mandatory pre-operative safety checklist. Hospital policy requires reporting—yet the next morning, her own surgical team freezes her out in the breakroom with averted gazes and total silence.",
+          actors: {
+            nurse: { name: "Junior Nurse", icon: "N", quoteHigh: "“Every shift feels like walking through glass—nobody yells, they just stop seeing me.”", quoteLow: "“Two residents quietly texted me after the shift. The silence is finally cracking.”", pressure: "Caught between written clinical safety rules and daily unit survival." },
+            surgeon: { name: "Senior Surgeon", icon: "S", quoteHigh: "“Twenty years of clean outcomes, and now a checklist form is supposed to police my OR?”", quoteLow: "“Administration is asking questions now. I need to look compliant on paper.”", pressure: "Relies on prestige, informal deference, and patronage over juniors." },
+            admin: { name: "Hospital Admin", icon: "A", quoteHigh: "“The policy is clear, but we can't alienate our top revenue-generating surgeon without proof.”", quoteLow: "“Compliance is now a liability issue—we're enforcing sign-offs immediately.”", pressure: "Balances formal accreditation rules against internal hospital politics." },
+            peer1: { name: "Scrub Tech", icon: "P", quoteHigh: "“You don't air OR business to Admin. We handle our own.”", quoteLow: "“If this hits the news, nobody wants to be caught defending skipped checklists.”", pressure: "Polices informal in-group loyalty through micro-sanctions." },
+            peer2: { name: "Charge Nurse", icon: "P", quoteHigh: "“Keep the unit tight. Once HR walks onto this floor, everyone loses autonomy.”", quoteLow: "“Half the floor is uneasy now—the freeze isn't holding everyone.”", pressure: "Enforces collective rituals and breakroom boundaries." },
+            peer3: { name: "OR Resident", icon: "P", quoteHigh: "“He writes my fellowship letter. I can't afford to sit at her lunch table.”", quoteLow: "“Honestly, she was right about the checklist. I'm backing her up.”", pressure: "Weighs career patronage stakes against patient-safety conscience." },
+            press: { name: "Local Press", icon: "!", quoteHigh: "“Readers want to know why a mandatory safety checklist was ignored for months.”", quoteLow: "“Public scrutiny turns private hospital norms into a front-page scandal.”", pressure: "Introduces an external audience that disrupts insulated moral boundaries." }
+          }
+        },
+        campus: {
+          id: "campus",
+          kicker: "Case 02 · Analytical Domain: Moral Order",
+          title: "The Campus Honor Breach",
+          narrative: "A sophomore reports a beloved senior dorm RA who quietly altered lab sign-in logs so exhausted varsity teammates wouldn't fail a required practicum. The college honor code mandates reporting—yet the entire residence hall labels the sophomore a 'narc' and excludes them from hall dinners.",
+          actors: {
+            nurse: { name: "Sophomore Reporter", icon: "R", quoteHigh: "“Everyone calls it 'loyalty,' but I'm the one eating alone in the dining hall.”", quoteLow: "“A few hallmates admitted the favoritism was unfair once the story spread.”", pressure: "Torn between universal honor-code fairness and dorm belonging." },
+            surgeon: { name: "Senior Dorm RA", icon: "H", quoteHigh: "“I was looking out for stressed teammates—nobody got hurt until someone ran to the Dean.”", quoteLow: "“If the Dean audits the logs, my leadership role is on the line.”", pressure: "Protected by campus popularity, social capital, and peer gratitude." },
+            admin: { name: "Dean of Students", icon: "D", quoteHigh: "“The Honor Board has jurisdiction, though we prefer residential life resolve minor friction.”", quoteLow: "“Formal honor proceedings are now mandatory—no informal exceptions.”", pressure: "Navigates institutional legitimacy vs. campus community harmony." },
+            peer1: { name: "Hall Captain", icon: "P", quoteHigh: "“What happens on third floor stays on third floor.”", quoteLow: "“If the campus paper prints this, defending forged logs looks awful.”", pressure: "Enforces dorm solidarity and informal social closure." },
+            peer2: { name: "Varsity Teammate", icon: "P", quoteHigh: "“She saved our season. Reporting her is pure betrayal.”", quoteLow: "“People are starting to split over whether the favoritism went too far.”", pressure: "Defends relational obligation over abstract institutional rules." },
+            peer3: { name: "First-Year Neighbor", icon: "P", quoteHigh: "“I agree with the honor code, I just don't want to be frozen out next.”", quoteLow: "“I'm speaking up at the hall meeting—the silence was getting toxic.”", pressure: "Calculates the personal social cost of breaking peer silence." },
+            press: { name: "Campus Paper", icon: "!", quoteHigh: "“An investigation into unequal honor-code enforcement goes live tonight.”", quoteLow: "“External publicity strips away the dorm's 'just looking out for friends' frame.”", pressure: "Collapses backstage loyalty into frontstage institutional accountability." }
+          }
+        }
+      };
+
+      const BASELINE_STANCES = [
+        { id: "sanction", label: "Informal Ostracism & Solidarity", detail: "Peer rituals & breakroom silence out-muscle formal policy." },
+        { id: "status", label: "Status Deference & Face-Work", detail: "The surgeon's prestige makes confrontation socially unthinkable." },
+        { id: "boundary", label: "In-Group Moral Boundary", detail: "Peers tag the nurse as a 'disloyal snitch' to protect unit honor." },
+        { id: "stakes", label: "Career & Patronage Stakes", detail: "Juniors depend on the senior surgeon for evaluations and shifts." }
+      ];
+
+      const SHOCK_STANCES = [
+        { id: "holds", label: "Informal Order Holds", detail: "Peer solidarity absorbs the shock; silence stays intact." },
+        { id: "fractures", label: "Moral Order Fractures", detail: "Group cohesion cracks; dissent becomes openly viable." },
+        { id: "hypocrisy", label: "Decoupling / Hypocrisy", detail: "Formal compliance rises on paper, but resentment deepens." },
+        { id: "formal", label: "Formal Rule Takes Over", detail: "Institutional authority overrides informal team loyalties." }
+      ];
+
+      const SHOCK_CARDS = [
+        {
+          id: "freeze",
+          title: "BREAKROOM FREEZE",
+          tag: "INFORMAL SANCTION",
+          accent: "#c84b4b",
+          stat: "+14 Cohesion · -18 Courage",
+          summary: "Peers escalate silent exclusion, swapping shifts to isolate the junior nurse.",
+          flavor: "Tests whether pure micro-sanctions can extinguish dissent without a single formal threat.",
+          resolve(state) {
+            const leakAlready = state.playedCards.includes("leak");
+            if (leakAlready) {
+              return {
+                delta: { cohesion: -6, legitimacy: 8, courage: 6 },
+                outcome: "fractures",
+                winnerTradition: "goffman",
+                blindSpotHit: "durkheim",
+                headline: "Freeze Backfires Under Public Gaze",
+                debrief: "Because the press is already watching, coordinated breakroom silence looks petty rather than solidary. Informal ostracism loses moral cover and fractures the team."
+              };
+            }
+            return {
+              delta: { cohesion: 14, legitimacy: -10, courage: -18 },
+              outcome: "holds",
+              winnerTradition: "durkheim",
+              blindSpotHit: "zelizer",
+              headline: "Informal Order Tightens Its Grip",
+              debrief: "Without outside scrutiny, everyday micro-sanctions reinforce group solidarity and raise the emotional cost of speaking up. Formal hospital policy becomes dead letter."
+            };
+          }
+        },
+        {
+          id: "flip",
+          title: "FLIP STATUS",
+          tag: "SHOCK CARD",
+          accent: "#d4a442",
+          stat: "-16 Cohesion · +18 Legitimacy",
+          summary: "Counterfactual: The Senior Surgeon reports a Junior Nurse for the exact same checklist skip.",
+          flavor: "Exposes whether the norm is truly universal or secretly anchored in status hierarchy.",
+          resolve(state) {
+            return {
+              delta: { cohesion: -16, legitimacy: 18, courage: -8 },
+              outcome: "formal",
+              winnerTradition: "goffman",
+              blindSpotHit: "durkheim",
+              headline: "Hierarchy Was Doing the Work All Along",
+              debrief: "When high status enforces the rule downward, peers suddenly treat the checklist as legitimate instead of 'snitching.' The moral order wasn't anti-rule—it was status-asymmetric."
+            };
+          }
+        },
+        {
+          id: "audit",
+          title: "HR AUDIT",
+          tag: "INSTITUTIONAL RULE",
+          accent: "#3598a6",
+          stat: "+20 Legitimacy · Path-Dependent",
+          summary: "Hospital Admin launches mandatory interviews and installs checklist sign-off logs.",
+          flavor: "Does formal bureaucracy protect the whistleblower—or trigger defensive solidarity?",
+          resolve(state) {
+            const freezeAlready = state.playedCards.includes("freeze");
+            if (freezeAlready) {
+              return {
+                delta: { cohesion: 8, legitimacy: 10, courage: -10 },
+                outcome: "hypocrisy",
+                winnerTradition: "lamont",
+                blindSpotHit: "goffman",
+                headline: "Ceremonial Compliance & Deepened Resentment",
+                debrief: "After the Breakroom Freeze hardened group boundaries, HR's audit produces classic decoupling: everyone signs the forms on paper while closing ranks tighter against administration."
+              };
+            }
+            return {
+              delta: { cohesion: -12, legitimacy: 24, courage: 12 },
+              outcome: "formal",
+              winnerTradition: "zelizer",
+              blindSpotHit: "durkheim",
+              headline: "Institutional Machinery Realigns Stakes",
+              debrief: "With formal accountability attached to evaluations and liability, silent deference becomes too risky. Admin reasserts formal rule legitimacy before informal closure fully hardens."
+            };
+          }
+        },
+        {
+          id: "leak",
+          title: "PUBLIC LEAK",
+          tag: "OUTSIDER GAZE",
+          accent: "#d98a36",
+          stat: "-24 Cohesion · +22 Courage",
+          summary: "A local health reporter publishes the skipped-checklist log, putting the ward in the spotlight.",
+          flavor: "What happens to a closed moral order when an outside audience enters the room?",
+          resolve(state) {
+            return {
+              delta: { cohesion: -24, legitimacy: 14, courage: 22 },
+              outcome: "fractures",
+              winnerTradition: "lamont",
+              blindSpotHit: "lamont",
+              headline: "Outsider Gaze Shatters Closed Boundaries",
+              debrief: "External publicity collapses the ward's insulated moral boundary overnight. Protecting a senior insider becomes a public scandal, empowering dissenting nurses and forcing leadership to act."
+            };
+          }
+        }
+      ];
+
+      // ============================================================
+      // 2. SYNTHESIZED AUDIO ENGINE (Web Audio API, Gesture-Safe)
+      // ============================================================
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function initAudio() {
+        if (!soundEnabled) return;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playTone(freq, duration, type = "sine", gainVal = 0.08, delay = 0) {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      const SFX = {
+        click() { playTone(520, 0.06, "triangle", 0.05); },
+        card() { playTone(380, 0.07, "sine", 0.06); playTone(560, 0.08, "triangle", 0.05, 0.04); },
+        resolve() {
+          playTone(260, 0.14, "triangle", 0.08, 0);
+          playTone(390, 0.16, "sine", 0.07, 0.09);
+          playTone(520, 0.24, "sine", 0.08, 0.18);
+        },
+        autopsy() {
+          playTone(330, 0.18, "sine", 0.07, 0);
+          playTone(440, 0.18, "sine", 0.07, 0.1);
+          playTone(660, 0.35, "triangle", 0.08, 0.2);
+        }
+      };
+
+      // ============================================================
+      // 3. APPLICATION STATE
+      // ============================================================
+      function createInitialState() {
+        return {
+          caseId: "whistleblower",
+          mode: "solo", // "solo" | "seminar"
+          round: 1, // 1 = baseline, 2..4 = shock rounds, 5 = finished
+          activeTradition: "durkheim", // currently viewed/selected tab
+          soloTradition: "durkheim", // player's chosen tradition in Solo
+          selectedCardId: null,
+          meters: { cohesion: 78, legitimacy: 34, courage: 46 },
+          playedCards: [],
+          usedTrumps: {}, // { durkheim: true, ... }
+          armedTrumpByTradition: {}, // { durkheim: true } for current round
+          stances: {}, // { durkheim: "sanction", ... } for current round
+          scores: { durkheim: 0, goffman: 0, lamont: 0, zelizer: 0 },
+          history: [],
+          debriefVisible: true,
+          lastDebrief: null,
+          timerSeconds: 12 * 60,
+          timerRunning: false
+        };
+      }
+
+      let state = createInitialState();
+      let timerInterval = null;
+
+      // ============================================================
+      // 4. ANIMATED SOCIAL NETWORK CANVAS
+      // ============================================================
+      const canvas = document.getElementById("network-canvas");
+      const ctx = canvas.getContext("2d");
+      let animFrameId = null;
+      let pulsePhase = 0;
+
+      let renderedNodes = [];
+
+      function getCurrentCase() {
+        return CASES[state.caseId] || CASES.whistleblower;
+      }
+
+      function getNetworkSnapshot() {
+        const { cohesion, legitimacy, courage } = state.meters;
+        const hasLeak = state.playedCards.includes("leak");
+        const hasFlip = state.playedCards.includes("flip");
+        const hasAudit = state.playedCards.includes("audit");
+        const hasFreeze = state.playedCards.includes("freeze");
+        const actors = getCurrentCase().actors;
+
+        const nodes = [
+          {
+            id: "nurse",
+            x: 0.44, y: 0.54,
+            label: actors.nurse.name,
+            badge: hasFlip ? "REPORTED" : "WHISTLEBLOWER",
+            color: courage >= 60 ? "#45b877" : "#e6b95c",
+            icon: actors.nurse.icon
+          },
+          {
+            id: "surgeon",
+            x: 0.64, y: 0.22,
+            label: actors.surgeon.name,
+            badge: hasFlip ? "REPORTER" : "HIGH STATUS",
+            color: "#e0b960",
+            icon: actors.surgeon.icon
+          },
+          {
+            id: "admin",
+            x: 0.83, y: 0.58,
+            label: actors.admin.name,
+            badge: hasAudit ? "AUDIT ACTIVE" : "FORMAL RULE",
+            color: "#3fb0bf",
+            icon: actors.admin.icon
+          },
+          {
+            id: "peer1",
+            x: 0.18, y: 0.24,
+            label: actors.peer1.name,
+            badge: cohesion >= 60 ? "SILENT SANCTION" : "WAVERING",
+            color: cohesion >= 60 ? "#e05252" : "#779c88",
+            icon: actors.peer1.icon
+          },
+          {
+            id: "peer2",
+            x: 0.14, y: 0.54,
+            label: actors.peer2.name,
+            badge: hasFreeze && !hasLeak ? "FREEZE LEADER" : (cohesion >= 60 ? "SILENT SANCTION" : "SPLIT"),
+            color: cohesion >= 60 ? "#e05252" : "#779c88",
+            icon: actors.peer2.icon
+          },
+          {
+            id: "peer3",
+            x: 0.19, y: 0.82,
+            label: actors.peer3.name,
+            badge: courage >= 58 ? "SYMPATHETIC" : "SILENT SANCTION",
+            color: courage >= 58 ? "#45b877" : "#e05252",
+            icon: actors.peer3.icon
+          }
+        ];
+
+        if (hasLeak) {
+          nodes.push({
+            id: "press",
+            x: 0.52, y: 0.84,
+            label: actors.press.name,
+            badge: "OUTSIDER GAZE",
+            color: "#d98a36",
+            icon: actors.press.icon
+          });
+        }
+
+        const sanctionStrength = Math.max(1, Math.round(cohesion / 24));
+        const formalStrength = Math.max(1, Math.round(legitimacy / 22));
+
+        const edges = [
+          { from: "peer1", to: "nurse", type: cohesion >= 58 ? "sanction" : "solidarity", weight: sanctionStrength, label: cohesion >= 58 ? "Ostracism" : "" },
+          { from: "peer2", to: "nurse", type: cohesion >= 55 ? "sanction" : "solidarity", weight: sanctionStrength, label: cohesion >= 55 ? "Breakroom Silence" : "Cracking" },
+          { from: "peer3", to: "nurse", type: courage >= 58 ? "solidarity" : "sanction", weight: 2, label: "" },
+          { from: "surgeon", to: "nurse", type: "status", weight: hasFlip ? 4 : 3, label: hasFlip ? "Top-Down Citation" : "Status Pressure" },
+          { from: "surgeon", to: "admin", type: "status", weight: 2, label: "Hierarchy" },
+          { from: "nurse", to: "admin", type: "formal", weight: formalStrength, label: hasAudit ? "Active Inquiry" : "Formal Report" }
+        ];
+
+        if (hasLeak) {
+          edges.push(
+            { from: "press", to: "admin", type: "formal", weight: 3, label: "Public Scrutiny" },
+            { from: "press", to: "surgeon", type: "sanction", weight: 3, label: "Reputation Shock" }
+          );
+        }
+
+        return { nodes, edges };
+      }
+
+      const EDGE_COLORS = {
+        sanction: "#e05252",
+        status: "#e0b960",
+        formal: "#3fb0bf",
+        solidarity: "#45b877"
+      };
+
+      function resizeCanvas() {
+        const wrap = document.getElementById("canvas-wrap");
+        if (!wrap) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawNetwork();
+      }
+
+      function drawNetwork() {
+        const wrap = document.getElementById("canvas-wrap");
+        if (!wrap) return;
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        const { nodes, edges } = getNetworkSnapshot();
+        const map = {};
+        nodes.forEach((n, idx) => {
+          const bob = Math.sin(pulsePhase * 1.4 + idx * 1.1) * 2.5;
+          map[n.id] = { ...n, px: n.x * w, py: n.y * h + bob };
+        });
+
+        // Draw subtle concentric radar rings around whistleblower
+        const center = map.nurse;
+        if (center) {
+          [55, 105, 155].forEach((r, i) => {
+            ctx.beginPath();
+            ctx.arc(center.px, center.py, r + Math.sin(pulsePhase + i) * 2, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(201, 162, 82, 0.11)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          });
+        }
+
+        // Draw edges
+        edges.forEach((e) => {
+          const a = map[e.from];
+          const b = map[e.to];
+          if (!a || !b) return;
+          const color = EDGE_COLORS[e.type] || "#c9a252";
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(a.px, a.py);
+          ctx.lineTo(b.px, b.py);
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = 0.65;
+          ctx.lineWidth = e.weight;
+          if (e.type === "status") ctx.setLineDash([6, 5]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Animated directional pulse dot along edge
+          const t = (pulsePhase * 0.28 + (e.from.length * 0.17)) % 1;
+          const dx = a.px + (b.px - a.px) * t;
+          const dy = a.py + (b.py - a.py) * t;
+          ctx.beginPath();
+          ctx.arc(dx, dy, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = "#fff7e0";
+          ctx.globalAlpha = 0.9;
+          ctx.fill();
+
+          // Edge label with clean dark pill backdrop to avoid overlap
+          if (e.label && w > 440) {
+            const mx = (a.px + b.px) / 2;
+            const my = (a.py + b.py) / 2 - (e.type === "status" ? 12 : 8);
+            ctx.font = "600 10px Inter, sans-serif";
+            const lw = ctx.measureText(e.label).width + 10;
+            ctx.fillStyle = "rgba(11, 28, 20, 0.86)";
+            ctx.beginPath();
+            ctx.roundRect(mx - lw / 2, my - 7, lw, 14, 5);
+            ctx.fill();
+            ctx.fillStyle = "rgba(244, 239, 226, 0.92)";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(e.label, mx, my);
+          }
+          ctx.restore();
+        });
+
+        renderedNodes = [];
+        // Draw nodes
+        nodes.forEach((n) => {
+          renderedNodes.push({ ...map[n.id], r: n.id === "nurse" || n.id === "surgeon" ? 23 : 19 });
+          const p = map[n.id];
+          const r = n.id === "nurse" || n.id === "surgeon" ? 23 : 19;
+
+          // Outer glow
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, r + 5, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = 0.18 + Math.sin(pulsePhase * 2) * 0.05;
+          ctx.fill();
+
+          // Token circle
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, r, 0, Math.PI * 2);
+          ctx.fillStyle = "#10281d";
+          ctx.fill();
+          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = p.color;
+          ctx.stroke();
+
+          // Monogram inside token
+          ctx.font = "700 14px Georgia, serif";
+          ctx.fillStyle = "#f7f2e6";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(p.icon, p.px, p.py);
+
+          // Label below
+          ctx.font = "600 11px Inter, sans-serif";
+          ctx.fillStyle = "#f4efe2";
+          ctx.textBaseline = "top";
+          ctx.fillText(p.label, p.px, p.py + r + 5);
+
+          // Badge pill
+          ctx.font = "700 9px Inter, sans-serif";
+          const bw = ctx.measureText(p.badge).width + 12;
+          const bx = p.px - bw / 2;
+          const by = p.py + r + 20;
+          ctx.fillStyle = "rgba(11, 28, 20, 0.92)";
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, 15, 7);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = p.color;
+          ctx.textBaseline = "middle";
+          ctx.fillText(p.badge, p.px, by + 7.5);
+          ctx.restore();
+        });
+      }
+
+      function animateLoop() {
+        pulsePhase += 0.025;
+        drawNetwork();
+        animFrameId = requestAnimationFrame(animateLoop);
+      }
+
+      // ============================================================
+      // 5. GAME LOGIC (GHOST RIVAL AI + SCORING + PATH DEPENDENCE)
+      // ============================================================
+      function clamp(v) {
+        return Math.max(0, Math.min(100, Math.round(v)));
+      }
+
+      function getGhostPrediction(traditionId, card) {
+        // Each rival tradition predicts in character based on its sociological lens
+        const map = {
+          freeze: { durkheim: "holds", goffman: "holds", lamont: "holds", zelizer: "hypocrisy" },
+          flip: { durkheim: "holds", goffman: "formal", lamont: "formal", zelizer: "formal" },
+          audit: { durkheim: "hypocrisy", goffman: "formal", lamont: "hypocrisy", zelizer: "formal" },
+          leak: { durkheim: "fractures", goffman: "fractures", lamont: "holds", zelizer: "fractures" }
+        };
+        return (map[card.id] && map[card.id][traditionId]) || "fractures";
+      }
+
+      function resolveRound() {
+        if (state.round > 4) {
+          openAutopsy();
+          return;
+        }
+
+        if (state.round === 1) {
+          // Baseline Diagnosis Round
+          const picks = {};
+          TRADITIONS.forEach((t) => {
+            if (state.mode === "solo") {
+              picks[t.id] = t.id === state.soloTradition
+                ? (state.stances[t.id] || t.baselinePick)
+                : t.baselinePick;
+            } else {
+              picks[t.id] = state.stances[t.id] || t.baselinePick;
+            }
+          });
+
+          // Baseline scoring: all four lenses spot real dimensions; award 10 pts for coherent lens alignment, 6 for cross-lens
+          const notes = [];
+          TRADITIONS.forEach((t) => {
+            const aligned = picks[t.id] === t.baselinePick;
+            const pts = aligned ? 15 : 10;
+            state.scores[t.id] += pts;
+            const stanceObj = BASELINE_STANCES.find((s) => s.id === picks[t.id]);
+            notes.push(`<strong>${t.name}:</strong> Diagnosed <em>${stanceObj ? stanceObj.label : ""}</em> (+${pts} pts).`);
+          });
+
+          state.history.push({
+            round: 1,
+            title: "Baseline Diagnosis Locked",
+            card: "Starting Equilibrium",
+            metersAfter: { ...state.meters },
+            summary: "Each tradition anchored its initial reading of why breakroom silence out-muscles formal policy."
+          });
+
+          state.lastDebrief = {
+            heading: "Round 1 Complete — Four Lenses on the Same Silence",
+            body: `
+              <p>Before any shock hits, the ward sits in <strong>Informal Lock-In</strong> (Cohesion 78%, Formal Legitimacy 34%). Every tradition reads this baseline differently—now test which explanation actually survives a shock.</p>
+              <ul class="list-disc pl-5 space-y-1 text-xs">${notes.map((n) => `<li>${n}</li>`).join("")}</ul>
+              <p class="text-[#f2d487] font-medium pt-1">Next: Pick a Shock Card from the deck below to begin Round 2.</p>
+            `
+          };
+          state.debriefVisible = state.mode === "solo"; // hidden by default in Seminar Arena until instructor clicks Reveal
+          state.round = 2;
+          state.stances = {};
+          state.armedTrumpByTradition = {};
+          SFX.resolve();
+          showBoardBanner("Baseline locked! Choose a Shock Card for Round 2.");
+          renderAll();
+          return;
+        }
+
+        // Rounds 2-4: Shock Card Resolution
+        const card = SHOCK_CARDS.find((c) => c.id === state.selectedCardId);
+        if (!card) {
+          showToast("Select a Shock Card from the deck first.");
+          return;
+        }
+
+        const outcomeObj = card.resolve(state);
+        const totalDelta = { ...outcomeObj.delta };
+        const trumpNotes = [];
+
+        // Apply any armed Signature Tradition Interventions
+        TRADITIONS.forEach((t) => {
+          if (state.armedTrumpByTradition[t.id] && !state.usedTrumps[t.id]) {
+            state.usedTrumps[t.id] = true;
+            totalDelta.cohesion += t.trump.delta.cohesion;
+            totalDelta.legitimacy += t.trump.delta.legitimacy;
+            totalDelta.courage += t.trump.delta.courage;
+            state.scores[t.id] += 10; // tactical play bonus
+            trumpNotes.push(`<strong>${t.name} played ${t.trump.name}:</strong> ${t.trump.note}`);
+          }
+        });
+
+        state.meters.cohesion = clamp(state.meters.cohesion + totalDelta.cohesion);
+        state.meters.legitimacy = clamp(state.meters.legitimacy + totalDelta.legitimacy);
+        state.meters.courage = clamp(state.meters.courage + totalDelta.courage);
+        state.playedCards.push(card.id);
+
+        // Score predictions
+        const roundBreakdown = [];
+        TRADITIONS.forEach((t) => {
+          const pred = state.mode === "solo" && t.id !== state.soloTradition
+            ? getGhostPrediction(t.id, card)
+            : (state.stances[t.id] || getGhostPrediction(t.id, card));
+
+          let deltaPts = 0;
+          let badgeText = "";
+          if (pred === outcomeObj.outcome) {
+            deltaPts += 20;
+            badgeText = "Exact Call (+20)";
+          } else {
+            deltaPts += 5;
+            badgeText = "Missed Call (+5)";
+          }
+          if (t.id === outcomeObj.winnerTradition) {
+            deltaPts += 15;
+            badgeText += " · Lens Match (+15)";
+          }
+          if (t.id === outcomeObj.blindSpotHit && pred !== outcomeObj.outcome) {
+            deltaPts -= 5;
+            badgeText += " · Blind Spot (-5)";
+          }
+          state.scores[t.id] = Math.max(0, state.scores[t.id] + deltaPts);
+          const predLabel = (SHOCK_STANCES.find((s) => s.id === pred) || {}).label || pred;
+          roundBreakdown.push(`<strong>${t.name}</strong> bet <em>${predLabel}</em> → ${badgeText}`);
+        });
+
+        const outcomeLabel = (SHOCK_STANCES.find((s) => s.id === outcomeObj.outcome) || {}).label || outcomeObj.outcome;
+        state.history.push({
+          round: state.round,
+          title: outcomeObj.headline,
+          card: card.title,
+          outcome: outcomeLabel,
+          metersAfter: { ...state.meters },
+          summary: outcomeObj.debrief
+        });
+
+        state.lastDebrief = {
+          heading: `Round ${state.round}: ${outcomeObj.headline} (${outcomeLabel})`,
+          body: `
+            <p>${outcomeObj.debrief}</p>
+            ${trumpNotes.length ? `<div class="rounded-lg bg-[#0d2218] border border-[#c9a252]/35 p-2.5 text-xs space-y-1">${trumpNotes.map((x) => `<div>✦ ${x}</div>`).join("")}</div>` : ""}
+            <ul class="list-disc pl-5 space-y-1 text-xs">${roundBreakdown.map((r) => `<li>${r}</li>`).join("")}</ul>
+          `
+        };
+
+        state.debriefVisible = state.mode === "solo";
+        state.selectedCardId = null;
+        state.stances = {};
+        state.armedTrumpByTradition = {};
+        state.round += 1;
+
+        if (state.round > 4) {
+          SFX.autopsy();
+          showBoardBanner(`Final Shock Resolved: ${outcomeObj.headline}!`);
+          renderAll();
+          setTimeout(() => openAutopsy(), 650);
+        } else {
+          SFX.resolve();
+          showBoardBanner(`${card.title} → ${outcomeObj.headline}`);
+          renderAll();
+        }
+      }
+
+      // ============================================================
+      // 6. RENDERING UI
+      // ============================================================
+      function getEquilibriumLabel() {
+        const { cohesion, legitimacy, courage } = state.meters;
+        if (cohesion >= 65 && legitimacy < 50) return "Informal Lock-In";
+        if (legitimacy >= 65 && cohesion >= 60) return "Ceremonial Hypocrisy";
+        if (legitimacy >= 60 && cohesion < 55) return "Formal Rule Shift";
+        if (courage >= 65 && cohesion < 55) return "Moral Rupture";
+        return "Contested Order";
+      }
+
+      function renderAll() {
+        const curCase = getCurrentCase();
+        document.getElementById("case-kicker").textContent = curCase.kicker;
+        document.getElementById("case-title").textContent = curCase.title;
+        document.getElementById("case-narrative").textContent = curCase.narrative;
+        document.getElementById("case-select").value = curCase.id;
+
+        // Mode buttons
+        const soloBtn = document.getElementById("mode-solo");
+        const semBtn = document.getElementById("mode-seminar");
+        soloBtn.className = state.mode === "solo"
+          ? "px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-[#c9a252] text-[#11231a] shadow"
+          : "px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium text-[#a6b9ae] hover:text-[#f4efe2]";
+        semBtn.className = state.mode === "seminar"
+          ? "px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-[#c9a252] text-[#11231a] shadow"
+          : "px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium text-[#a6b9ae] hover:text-[#f4efe2]";
+
+        // Round badge
+        const roundBadge = document.getElementById("round-badge");
+        if (state.round === 1) roundBadge.textContent = "Round 1 / 4 · Baseline Stance";
+        else if (state.round <= 4) roundBadge.textContent = `Round ${state.round} / 4 · Shock & Stance`;
+        else roundBadge.textContent = "Complete · Theory Autopsy";
+
+        // Meters
+        document.getElementById("val-cohesion").textContent = `${state.meters.cohesion}%`;
+        document.getElementById("bar-cohesion").style.width = `${state.meters.cohesion}%`;
+        document.getElementById("val-legitimacy").textContent = `${state.meters.legitimacy}%`;
+        document.getElementById("bar-legitimacy").style.width = `${state.meters.legitimacy}%`;
+        document.getElementById("val-courage").textContent = `${state.meters.courage}%`;
+        document.getElementById("bar-courage").style.width = `${state.meters.courage}%`;
+        document.getElementById("equilibrium-tag").textContent = getEquilibriumLabel();
+
+        renderCardHand();
+        renderTraditionConsole();
+        renderScoreboard();
+        renderDebrief();
+      }
+
+      function renderCardHand() {
+        const hand = document.getElementById("card-hand");
+        const deckTitle = document.getElementById("deck-title");
+        const deckSub = document.getElementById("deck-subtitle");
+        const pill = document.getElementById("selected-card-pill");
+
+        if (state.round === 1) {
+          deckTitle.textContent = "Shock Deck — Unlocks in Round 2";
+          deckSub.textContent = "Lock in your Round 1 baseline diagnosis first. Then play Shock Cards to stress-test the moral order.";
+          pill.textContent = "Round 1: Baseline";
+        } else if (state.round <= 4) {
+          deckTitle.textContent = `Round ${state.round} Shock Deck — Pick One Card to Play`;
+          deckSub.textContent = "Select a shock card below, lock in your tradition stance(s) on the right, then resolve the shift.";
+          const sel = SHOCK_CARDS.find((c) => c.id === state.selectedCardId);
+          pill.textContent = sel ? `Selected: ${sel.title}` : "Pick a Shock Card";
+        } else {
+          deckTitle.textContent = "Campaign Complete — Review Theory Autopsy";
+          deckSub.textContent = "All 4 rounds resolved. Open the Theory Autopsy or reset to test a different sequence of shocks.";
+          pill.textContent = "4 / 4 Resolved";
+        }
+
+        hand.innerHTML = SHOCK_CARDS.map((card) => {
+          const used = state.playedCards.includes(card.id);
+          const locked = state.round === 1 || state.round > 4;
+          const selected = state.selectedCardId === card.id;
+          const cls = used ? "card-used" : (locked ? "card-disabled" : (selected ? "card-selected" : ""));
+          return `
+            <button type="button" data-card-id="${card.id}" class="game-card text-left p-3 flex flex-col justify-between min-h-[148px] ${cls}" ${used || locked ? "disabled" : ""}>
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded text-white" style="background:${card.accent}">${card.tag}</span>
+                  ${used ? `<span class="text-[10px] font-bold uppercase text-stone-600">Played</span>` : ""}
+                </div>
+                <div class="font-serif-editorial font-bold text-sm text-[#15241c] leading-snug">${card.title}</div>
+                <p class="text-[11px] text-stone-700 mt-1 leading-snug">${card.summary}</p>
+              </div>
+              <div class="mt-2.5 pt-1.5 border-t border-stone-400/40 text-[10px] font-semibold text-stone-800">
+                ${card.stat}
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        hand.querySelectorAll("button[data-card-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (state.round < 2 || state.round > 4) return;
+            const cid = btn.getAttribute("data-card-id");
+            if (state.playedCards.includes(cid)) return;
+            state.selectedCardId = cid;
+            SFX.card();
+            renderAll();
+          });
+        });
+      }
+
+      function renderTraditionConsole() {
+        const currentId = state.mode === "solo" ? state.soloTradition : state.activeTradition;
+        const current = TRADITIONS.find((t) => t.id === currentId) || TRADITIONS[0];
+
+        document.getElementById("mode-helper").textContent = state.mode === "solo"
+          ? "Playing solo (rivals auto-bet)"
+          : "Click each table to set bets";
+
+        // Tabs
+        const tabsEl = document.getElementById("tradition-tabs");
+        tabsEl.innerHTML = TRADITIONS.map((t) => {
+          const isActive = t.id === current.id;
+          const hasStance = Boolean(state.stances[t.id]);
+          const check = state.mode === "seminar" && hasStance ? " ✓" : "";
+          return `
+            <button type="button" data-trad-id="${t.id}" class="tradition-tab px-2.5 py-2 rounded-lg border border-[#c9a252]/30 bg-[#0d2218] text-left transition ${isActive ? "active" : "text-[#bfd0c6] hover:border-[#c9a252]/60"}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-semibold truncate" style="color:${t.color}">${t.short}${check}</span>
+                <span class="text-[10px] font-mono text-[#d8e3dc]">${state.scores[t.id]}p</span>
+              </div>
+              <div class="text-[10px] text-[#9eb3a7] truncate">${t.subtitle}</div>
+            </button>
+          `;
+        }).join("");
+
+        tabsEl.querySelectorAll("button[data-trad-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tid = btn.getAttribute("data-trad-id");
+            if (state.mode === "solo") {
+              if (state.round === 1) {
+                state.soloTradition = tid;
+              } else {
+                showToast("Finish or reset the run to switch your Solo faction.");
+                return;
+              }
+            }
+            state.activeTradition = tid;
+            SFX.click();
+            renderAll();
+          });
+        });
+
+        // Dossier
+        document.getElementById("tradition-dossier").innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm" style="color:${current.color}">${current.name} Role</span>
+            <span class="text-[10px] uppercase tracking-wider text-[#a6b9ae]">${state.mode === "solo" ? "Your Faction" : "Table Faction"}</span>
+          </div>
+          <p class="text-[#dce7e0] leading-relaxed"><strong class="text-[#f2d487]">Lens:</strong> ${current.lens}</p>
+          <p class="text-[#b8c9bf] leading-relaxed"><strong class="text-[#e68686]">Blind Spot:</strong> ${current.blindSpot}</p>
+        `;
+
+        // Stance Picker
+        const stancePrompt = document.getElementById("stance-prompt");
+        const stanceOptions = document.getElementById("stance-options");
+        const optionsList = state.round === 1 ? BASELINE_STANCES : SHOCK_STANCES;
+
+        if (state.round > 4) {
+          stancePrompt.textContent = "All 4 rounds complete.";
+          stanceOptions.innerHTML = "";
+        } else {
+          stancePrompt.textContent = state.round === 1
+            ? `${current.short}'s Round 1 Diagnosis — What sustains this silence?`
+            : `${current.short}'s Stance Bet — How will the ward react?`;
+
+          const chosen = state.stances[current.id] || null;
+          stanceOptions.innerHTML = optionsList.map((opt) => `
+            <button type="button" data-stance-id="${opt.id}" class="stance-pill text-left px-3 py-2 rounded-lg border border-[#c9a252]/30 bg-[#0d2218] hover:border-[#c9a252]/70 ${chosen === opt.id ? "active" : "text-[#d2dfd7]"}">
+              <div class="text-xs font-semibold">${opt.label}</div>
+              <div class="text-[11px] text-[#9eb3a7]">${opt.detail}</div>
+            </button>
+          `).join("");
+
+          stanceOptions.querySelectorAll("button[data-stance-id]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.stances[current.id] = btn.getAttribute("data-stance-id");
+              SFX.click();
+              renderAll();
+            });
+          });
+        }
+
+        // Trump Card box (Rounds 2-4)
+        const intBox = document.getElementById("intervention-box");
+        if (state.round >= 2 && state.round <= 4) {
+          intBox.classList.remove("hidden");
+          document.getElementById("intervention-name").textContent = current.trump.name;
+          document.getElementById("intervention-desc").textContent = current.trump.desc;
+          const intBtn = document.getElementById("btn-toggle-intervention");
+          const used = Boolean(state.usedTrumps[current.id]);
+          const armed = Boolean(state.armedTrumpByTradition[current.id]);
+          if (used) {
+            intBtn.textContent = "Used";
+            intBtn.disabled = true;
+            intBtn.className = "shrink-0 px-2.5 py-1.5 rounded-md text-xs font-semibold border border-stone-500/40 bg-stone-900/50 text-stone-400 cursor-not-allowed";
+          } else {
+            intBtn.disabled = false;
+            intBtn.textContent = armed ? "Armed ✓" : "Arm Card";
+            intBtn.className = armed
+              ? "shrink-0 px-2.5 py-1.5 rounded-md text-xs font-semibold border border-[#f2d487] bg-[#c9a252] text-[#11231a]"
+              : "shrink-0 px-2.5 py-1.5 rounded-md text-xs font-semibold border border-[#c9a252]/60 bg-[#0d2218] text-[#f2d487] hover:bg-[#244f3b]";
+          }
+        } else {
+          intBox.classList.add("hidden");
+        }
+
+        // Primary Resolve Button
+        const resolveBtn = document.getElementById("btn-resolve");
+        if (state.round === 1) {
+          resolveBtn.disabled = false;
+          resolveBtn.textContent = state.mode === "seminar"
+            ? "Lock All Table Diagnoses →"
+            : "Lock Baseline Diagnosis →";
+        } else if (state.round <= 4) {
+          resolveBtn.disabled = !state.selectedCardId;
+          resolveBtn.textContent = state.selectedCardId
+            ? `Play Shock Card (Round ${state.round}) →`
+            : "Select a Shock Card Below";
+        } else {
+          resolveBtn.disabled = false;
+          resolveBtn.textContent = "Open Theory Autopsy →";
+        }
+      }
+
+      function renderScoreboard() {
+        const list = document.getElementById("scoreboard-list");
+        const title = document.getElementById("scoreboard-title");
+        title.textContent = state.mode === "seminar" ? "Seminar Arena Table Standings" : "Tradition Standings";
+
+        const autopsyBtn = document.getElementById("btn-open-autopsy");
+        if (state.round > 4) autopsyBtn.classList.remove("hidden");
+        else autopsyBtn.classList.add("hidden");
+
+        const sorted = [...TRADITIONS].sort((a, b) => state.scores[b.id] - state.scores[a.id]);
+        list.innerHTML = sorted.map((t, i) => {
+          const isPlayer = state.mode === "solo" && t.id === state.soloTradition;
+          const stanceId = state.stances[t.id];
+          const stancePool = state.round === 1 ? BASELINE_STANCES : SHOCK_STANCES;
+          const stanceName = stanceId ? (stancePool.find((s) => s.id === stanceId) || {}).label : "Awaiting bet";
+          return `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0d2218] border border-[#c9a252]/25">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono text-[11px] text-[#a6b9ae]">#${i + 1}</span>
+                  <span class="font-semibold truncate" style="color:${t.color}">${t.name}</span>
+                  ${isPlayer ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-[#c9a252]/25 text-[#f2d487]">You</span>` : ""}
+                </div>
+                <div class="text-[10px] text-[#9eb3a7] truncate">${state.round <= 4 ? stanceName : (state.usedTrumps[t.id] ? "Trump used" : "Trump held")}</div>
+              </div>
+              <span class="font-mono font-bold text-sm text-[#f2d487] shrink-0">${state.scores[t.id]} pts</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderDebrief() {
+        const panel = document.getElementById("debrief-panel");
+        if (!state.lastDebrief) {
+          panel.classList.add("hidden");
+          return;
+        }
+        panel.classList.remove("hidden");
+        document.getElementById("debrief-heading").textContent = state.lastDebrief.heading;
+        const body = document.getElementById("debrief-body");
+        const toggleBtn = document.getElementById("btn-toggle-debrief");
+        if (state.debriefVisible) {
+          body.classList.remove("hidden");
+          body.innerHTML = state.lastDebrief.body;
+          toggleBtn.textContent = "Hide Debrief";
+        } else {
+          body.classList.add("hidden");
+          toggleBtn.textContent = "Reveal Debrief (After Discussion)";
+        }
+      }
+
+      // ============================================================
+      // 7. THEORY AUTOPSY & BRIEF EXPORT
+      // ============================================================
+      function openAutopsy() {
+        const sorted = [...TRADITIONS].sort((a, b) => state.scores[b.id] - state.scores[a.id]);
+        const winner = sorted[0];
+        const html = `
+          <div class="rounded-xl bg-[#0d2218] border border-[#c9a252]/40 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-[#a6b9ae]">Top Explanatory Lens in This Run</div>
+              <div class="font-serif-editorial text-xl font-bold mt-0.5" style="color:${winner.color}">${winner.name} (${state.scores[winner.id]} pts)</div>
+              <p class="text-xs text-[#c7d6cd] mt-1">Final Equilibrium: <strong>${getEquilibriumLabel()}</strong> — Cohesion ${state.meters.cohesion}%, Formal Legitimacy ${state.meters.legitimacy}%, Moral Courage ${state.meters.courage}%.</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-serif-editorial text-base text-[#f2d487] mb-2">Path-Dependent Trajectory</h3>
+            <div class="space-y-2">
+              ${state.history.map((h) => `
+                <div class="rounded-lg bg-[#163426] border border-[#c9a252]/25 p-3 text-xs">
+                  <div class="flex justify-between font-semibold text-[#f4efe2] mb-1">
+                    <span>Round ${h.round}: ${h.card} → ${h.title}</span>
+                    <span class="font-mono text-[#e6c473]">C:${h.metersAfter.cohesion}% · L:${h.metersAfter.legitimacy}% · M:${h.metersAfter.courage}%</span>
+                  </div>
+                  <p class="text-[#c6d6cc]">${h.summary}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#193b2b] border border-[#c9a252]/40 p-4 text-xs sm:text-sm">
+            <div class="text-[11px] uppercase tracking-wider text-[#f2d487] font-semibold mb-1">Seminar Transfer Prompt</div>
+            <p>Swap this surgical ward for a <strong>college dorm</strong>, a <strong>police precinct</strong>, or a <strong>tech startup</strong>. Which tradition's mechanism becomes load-bearing there—and which Shock Card would flip the moral order fastest?</p>
+          </div>
+        `;
+        document.getElementById("autopsy-content").innerHTML = html;
+        document.getElementById("autopsy-modal").classList.remove("hidden");
+      }
+
+      function buildAnalyticalBriefText() {
+        const sorted = [...TRADITIONS].sort((a, b) => state.scores[b.id] - state.scores[a.id]);
+        const lines = [
+          "ARCHITECTURES OF MORALITY — ANALYTICAL BRIEF",
+          `Case 01: The Quiet Whistleblower | Mode: ${state.mode === "seminar" ? "Seminar Arena" : "Solo Campaign"}`,
+          `Final Equilibrium: ${getEquilibriumLabel()} (Cohesion ${state.meters.cohesion}%, Formal Legitimacy ${state.meters.legitimacy}%, Moral Courage ${state.meters.courage}%)`,
+          "",
+          "TRADITION STANDINGS:",
+          ...sorted.map((t, i) => `${i + 1}. ${t.name}: ${state.scores[t.id]} pts`),
+          "",
+          "ROUND LOG:",
+          ...state.history.map((h) => `- Round ${h.round} (${h.card}): ${h.title} — ${h.summary}`)
+        ];
+        return lines.join("\n");
+      }
+
+      // ============================================================
+      // 8. TIMER, STATEFUL HASH LINK, CLIPBOARD & TOASTS
+      // ============================================================
+      function updateTimerUI() {
+        const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, "0");
+        const s = String(state.timerSeconds % 60).padStart(2, "0");
+        document.getElementById("timer-display").textContent = `${m}:${s}`;
+        document.getElementById("btn-timer-toggle").textContent = state.timerRunning ? "Pause" : "Start";
+      }
+
+      function toggleTimer() {
+        state.timerRunning = !state.timerRunning;
+        if (timerInterval) clearInterval(timerInterval);
+        if (state.timerRunning) {
+          timerInterval = setInterval(() => {
+            if (state.timerSeconds > 0) {
+              state.timerSeconds -= 1;
+              updateTimerUI();
+            } else {
+              state.timerRunning = false;
+              clearInterval(timerInterval);
+              SFX.resolve();
+              showToast("Round timer complete!");
+              updateTimerUI();
+            }
+          }, 1000);
+        }
+        updateTimerUI();
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (e) {
+          showToast("Copy unavailable in this browser.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      let bannerTimer = null;
+      function showBoardBanner(msg) {
+        const el = document.getElementById("board-event-banner");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        if (bannerTimer) clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(() => el.classList.add("hidden"), 3400);
+      }
+
+      function hydrateFromHash() {
+        try {
+          if (location.hash && location.hash.startsWith("#state=")) {
+            const raw = decodeURIComponent(location.hash.slice(7));
+            const parsed = JSON.parse(atob(raw));
+            if (parsed && parsed.meters && parsed.scores) {
+              state = { ...createInitialState(), ...parsed, timerRunning: false };
+              showToast("Loaded shared Moral Order Arena state!");
+            }
+          }
+        } catch (e) {
+          // Ignore malformed hash
+        }
+      }
+
+      // ============================================================
+      // 9. EVENT WIRING & BOOTSTRAP
+      // ============================================================
+      document.getElementById("mode-solo").addEventListener("click", () => {
+        state.mode = "solo";
+        state.debriefVisible = true;
+        SFX.click();
+        renderAll();
+      });
+
+      document.getElementById("mode-seminar").addEventListener("click", () => {
+        state.mode = "seminar";
+        SFX.click();
+        renderAll();
+      });
+
+      document.getElementById("btn-toggle-intervention").addEventListener("click", () => {
+        const currentId = state.mode === "solo" ? state.soloTradition : state.activeTradition;
+        if (state.usedTrumps[currentId]) return;
+        state.armedTrumpByTradition[currentId] = !state.armedTrumpByTradition[currentId];
+        SFX.card();
+        renderAll();
+      });
+
+      document.getElementById("btn-resolve").addEventListener("click", resolveRound);
+
+      document.getElementById("btn-toggle-debrief").addEventListener("click", () => {
+        state.debriefVisible = !state.debriefVisible;
+        SFX.click();
+        renderDebrief();
+      });
+
+      document.getElementById("btn-timer-toggle").addEventListener("click", () => {
+        SFX.click();
+        toggleTimer();
+      });
+
+      document.getElementById("btn-timer-reset").addEventListener("click", () => {
+        if (timerInterval) clearInterval(timerInterval);
+        state.timerRunning = false;
+        state.timerSeconds = 12 * 60;
+        SFX.click();
+        updateTimerUI();
+      });
+
+      document.getElementById("btn-sound").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById("btn-sound").textContent = soundEnabled ? "SFX: On" : "SFX: Off";
+        if (soundEnabled) SFX.click();
+      });
+
+      document.getElementById("btn-copy-link").addEventListener("click", () => {
+        try {
+          const compact = {
+            mode: state.mode,
+            round: state.round,
+            soloTradition: state.soloTradition,
+            meters: state.meters,
+            playedCards: state.playedCards,
+            usedTrumps: state.usedTrumps,
+            scores: state.scores,
+            history: state.history
+          };
+          const encoded = btoa(JSON.stringify(compact));
+          const url = `${location.href.split("#")[0]}#state=${encodeURIComponent(encoded)}`;
+          copyText(url, "Stateful link copied to clipboard!");
+        } catch (e) {
+          showToast("Could not encode link.");
+        }
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        if (timerInterval) clearInterval(timerInterval);
+        const keepMode = state.mode;
+        state = createInitialState();
+        state.mode = keepMode;
+        document.getElementById("autopsy-modal").classList.add("hidden");
+        SFX.click();
+        updateTimerUI();
+        renderAll();
+        showToast("Arena reset to Round 1.");
+      });
+
+      document.getElementById("btn-open-autopsy").addEventListener("click", openAutopsy);
+      document.getElementById("btn-close-autopsy").addEventListener("click", () => {
+        document.getElementById("autopsy-modal").classList.add("hidden");
+      });
+      document.getElementById("btn-copy-brief").addEventListener("click", () => {
+        copyText(buildAnalyticalBriefText(), "Analytical Brief copied!");
+      });
+      document.getElementById("btn-play-again").addEventListener("click", () => {
+        document.getElementById("btn-reset").click();
+      });
+
+      canvas.addEventListener("click", (ev) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = ev.clientX - rect.left;
+        const cy = ev.clientY - rect.top;
+        const hit = renderedNodes.find((n) => Math.hypot(cx - n.px, cy - n.py) <= n.r + 10);
+        if (!hit) return;
+        const info = getCurrentCase().actors[hit.id];
+        if (!info) return;
+        SFX.click();
+        document.getElementById("actor-pop-role").textContent = hit.badge;
+        document.getElementById("actor-pop-name").textContent = info.name;
+        document.getElementById("actor-pop-quote").textContent = state.meters.cohesion >= 58 ? info.quoteHigh : info.quoteLow;
+        document.getElementById("actor-pop-pressure").textContent = info.pressure;
+        document.getElementById("actor-popover").classList.remove("hidden");
+      });
+
+      document.getElementById("btn-close-actor").addEventListener("click", () => {
+        document.getElementById("actor-popover").classList.add("hidden");
+      });
+
+      document.getElementById("case-select").addEventListener("change", (ev) => {
+        if (timerInterval) clearInterval(timerInterval);
+        const keepMode = state.mode;
+        state = createInitialState();
+        state.mode = keepMode;
+        state.caseId = ev.target.value;
+        document.getElementById("actor-popover").classList.add("hidden");
+        document.getElementById("autopsy-modal").classList.add("hidden");
+        SFX.card();
+        updateTimerUI();
+        renderAll();
+        showToast(`Loaded ${getCurrentCase().title}`);
+      });
+
+      const DEFAULT_TRADITIONS = JSON.parse(JSON.stringify(TRADITIONS));
+      function loadSavedTraditions() {
+        try {
+          const raw = localStorage.getItem("aom_custom_traditions_v1");
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (Array.isArray(saved) && saved.length === TRADITIONS.length) {
+            saved.forEach((item, idx) => {
+              if (item.name) TRADITIONS[idx].name = item.name;
+              if (item.short) TRADITIONS[idx].short = item.short;
+              if (item.subtitle) TRADITIONS[idx].subtitle = item.subtitle;
+              if (item.lens) TRADITIONS[idx].lens = item.lens;
+            });
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById("btn-edit-traditions").addEventListener("click", () => {
+        const container = document.getElementById("traditions-editor-fields");
+        container.innerHTML = TRADITIONS.map((t, i) => `
+          <div class="rounded-lg bg-[#0d2218] border border-[#c9a252]/30 p-3 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <label class="block">
+                <span class="text-[10px] uppercase text-[#a6b9ae]">Tradition Name</span>
+                <input data-t-idx="${i}" data-field="name" type="text" value="${t.name.replace(/"/g, "&quot;")}" class="mt-0.5 w-full px-2.5 py-1.5 rounded bg-[#143024] border border-[#c9a252]/35 text-[#f4efe2] text-xs" />
+              </label>
+              <label class="block">
+                <span class="text-[10px] uppercase text-[#a6b9ae]">Short Tag / Subtitle</span>
+                <input data-t-idx="${i}" data-field="subtitle" type="text" value="${t.subtitle.replace(/"/g, "&quot;")}" class="mt-0.5 w-full px-2.5 py-1.5 rounded bg-[#143024] border border-[#c9a252]/35 text-[#f4efe2] text-xs" />
+              </label>
+            </div>
+            <label class="block">
+              <span class="text-[10px] uppercase text-[#a6b9ae]">Analytical Lens</span>
+              <textarea data-t-idx="${i}" data-field="lens" rows="2" class="mt-0.5 w-full px-2.5 py-1.5 rounded bg-[#143024] border border-[#c9a252]/35 text-[#f4efe2] text-xs">${t.lens}</textarea>
+            </label>
+          </div>
+        `).join("");
+        document.getElementById("traditions-modal").classList.remove("hidden");
+      });
+
+      document.getElementById("btn-close-traditions").addEventListener("click", () => {
+        document.getElementById("traditions-modal").classList.add("hidden");
+      });
+
+      document.getElementById("btn-save-traditions").addEventListener("click", () => {
+        document.querySelectorAll("#traditions-editor-fields [data-t-idx]").forEach((el) => {
+          const idx = Number(el.getAttribute("data-t-idx"));
+          const field = el.getAttribute("data-field");
+          const val = el.value.trim();
+          if (val) {
+            TRADITIONS[idx][field] = val;
+            if (field === "name") TRADITIONS[idx].short = val.split(" ")[0].slice(0, 12);
+          }
+        });
+        try {
+          localStorage.setItem("aom_custom_traditions_v1", JSON.stringify(TRADITIONS));
+        } catch (e) {}
+        document.getElementById("traditions-modal").classList.add("hidden");
+        SFX.resolve();
+        renderAll();
+        showToast("Custom traditions saved!");
+      });
+
+      document.getElementById("btn-restore-traditions").addEventListener("click", () => {
+        DEFAULT_TRADITIONS.forEach((d, i) => {
+          TRADITIONS[i].name = d.name;
+          TRADITIONS[i].short = d.short;
+          TRADITIONS[i].subtitle = d.subtitle;
+          TRADITIONS[i].lens = d.lens;
+        });
+        try { localStorage.removeItem("aom_custom_traditions_v1"); } catch (e) {}
+        document.getElementById("traditions-modal").classList.add("hidden");
+        SFX.click();
+        renderAll();
+        showToast("Restored default traditions.");
+      });
+
+      document.getElementById("btn-open-rules").addEventListener("click", () => {
+        document.getElementById("rules-modal").classList.remove("hidden");
+      });
+      document.getElementById("btn-close-rules").addEventListener("click", () => {
+        document.getElementById("rules-modal").classList.add("hidden");
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("load", () => {
+        loadSavedTraditions();
+        hydrateFromHash();
+        updateTimerUI();
+        renderAll();
+        resizeCanvas();
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        animateLoop();
+      });
+    })();
+  </script>
+
+<script>
+(function(){
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('in-atlas-embed');
+    const brandWrap = document.querySelector('header .flex.items-center.gap-3');
+    if (brandWrap) {
+      brandWrap.innerHTML = '<span class="font-serif-editorial text-base sm:text-lg text-[#e6c473] tracking-wide">Moral Order Arena</span><span class="text-[#c9a252]/40 hidden sm:inline">|</span><span class="text-xs sm:text-sm text-[#a6b9ae]">Interactive Sociology of Morality</span>';
+    }
+    const postHeight = () => {
+      const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, 820);
+      window.parent.postMessage({ type: 'moral-arena-height', height: h }, '*');
+    };
+    window.addEventListener('load', postHeight);
+    window.addEventListener('resize', postHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(postHeight).observe(document.body);
+    }
+    setInterval(postHeight, 600);
+    setTimeout(postHeight, 120);
+  }
+})();
+</script>
+</body>
+</html>
