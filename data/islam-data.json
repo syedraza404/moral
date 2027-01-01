@@ -1,0 +1,2378 @@
+{
+  "meta": {
+    "title": "The Constellations of Islam",
+    "subtitle": "An Interactive Sociological & Historical Atlas",
+    "repo": "syedraza404/islam",
+    "author": "Syed Raza, Ph.D.",
+    "affiliation": "Visiting Assistant Professor of Sociology, Kenyon College",
+    "website": "https://www.syedraza.com",
+    "atlasUrl": "https://atlas.syedraza.com",
+    "shiaUrl": "https://shia.syedraza.com",
+    "edition": "Scholarly reference edition · December 2026"
+  },
+  "videos": [
+    {
+      "id": "clip-message-poetry",
+      "chapter": 4,
+      "slide": 21,
+      "title": "The Message (1976) — Poetry of Power",
+      "source": "Film clip: The Message (dir. Moustapha Akkad, 1976)",
+      "prompt": "How did pre-Islamic Arabian poetry operate as a public medium of prestige, genealogy, and political power before the Qur'an's oral recitation entered the same arena?",
+      "youtubeUrl": "https://youtu.be/mdiViGvY5xQ?t=497",
+      "startSeconds": 497
+    },
+    {
+      "id": "clip-idol-spirit",
+      "chapter": 4,
+      "slide": 23,
+      "title": "Idol Worship or Spirit Worship?",
+      "source": "Film clip: The Message (1976) / Seminar discussion clip",
+      "prompt": "Were Meccan ritual practices strictly 'polytheism' in the modern textbook sense, or a layered world of patron deities, spirits, and henotheistic mediation around Allah?",
+      "youtubeUrl": "https://youtu.be/mdiViGvY5xQ?t=3241",
+      "startSeconds": 3241
+    },
+    {
+      "id": "clip-mecca-kaaba",
+      "chapter": 4,
+      "slide": 24,
+      "title": "Mecca — Kaaba, the House of God",
+      "source": "Film clip: The Message (1976)",
+      "prompt": "How did the sanctuary (haram) economy of Mecca tie sacred space directly to tribal alliances, pilgrimage fairs, and Quraysh mercantile dominance?",
+      "youtubeUrl": "https://youtu.be/mdiViGvY5xQ?t=593",
+      "startSeconds": 593
+    },
+    {
+      "id": "clip-plausibility",
+      "chapter": 4,
+      "slide": 29,
+      "title": "Framework of Plausibility and Believability",
+      "source": "Seminar clip: 'What Would It Take for You to Believe in God?'",
+      "prompt": "How do historical plausibility structures determine which claims of transcendence feel self-evident, debatable, or unthinkable in a given era?",
+      "youtubeUrl": "https://www.youtube.com/watch?v=2vG_8wkwhr0&t=37s",
+      "startSeconds": 37
+    },
+    {
+      "id": "clip-ways-knowing",
+      "chapter": 4,
+      "slide": 30,
+      "title": "From Ways of Being to Ways of Knowing",
+      "source": "Documentary clip: Channel 4 / Le Grand Récit de l'Islam",
+      "prompt": "What shifts when a lived prophetic movement transitions into formal textual archives, creeds, and competing epistemological authorities?",
+      "youtubeUrl": "https://youtu.be/j9S_xbjIRgE?t=528",
+      "startSeconds": 528
+    },
+    {
+      "id": "clip-imam-ali",
+      "chapter": 5,
+      "slide": 32,
+      "title": "Hujjat Allah — Ihsan of Imam Ali",
+      "source": "Seminar clip on Imam Ali's spiritual and moral authority",
+      "prompt": "How does the portrait of Imam Ali as an exemplar of spiritual depth (ihsan) and justice shape Shi'i and Sufi understandings of rightful leadership after 632 CE?",
+      "youtubeUrl": "https://youtu.be/IShzre7ewS0?t=166",
+      "startSeconds": 166
+    },
+    {
+      "id": "clip-abu-bakr",
+      "chapter": 5,
+      "slide": 34,
+      "title": "Abu Bakr — First Among the Sahaba",
+      "source": "Seminar clip on Abu Bakr's companionship and leadership",
+      "prompt": "How does the Sunni narrative of Abu Bakr's piety, loyalty during the Hijra, and consensus stewardship anchor the Rashidun model of political succession?",
+      "youtubeUrl": "https://www.youtube.com/watch?v=WnQsjVWuiG0&t=3398s",
+      "startSeconds": 3398
+    },
+    {
+      "id": "clip-poisoned",
+      "chapter": 7,
+      "slide": 51,
+      "title": "Who Poisoned Prophet Muhammad?",
+      "source": "Seminar historiography & polemic debate clip",
+      "prompt": "How do conflicting accounts of the Prophet's final illness illustrate the boundary between early historical reporting, sectarian polemic, and source-critical method?",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bGQzBRs9m90&t=2383s",
+      "startSeconds": 2383
+    },
+    {
+      "id": "clip-thaqalayn",
+      "chapter": 7,
+      "slide": 52,
+      "title": "The Book and Ahlul Bayt or Ahlus Sunnah?",
+      "source": "Seminar clip on Hadith al-Thaqalayn and authority after the Prophet",
+      "prompt": "How does a single textual variant ('my Sunnah' vs. 'my Ahl al-Bayt') crystallize two enduring institutional constellations of Islamic authority?",
+      "youtubeUrl": "https://www.youtube.com/watch?v=mdd2-WGimN4&t=3478s",
+      "startSeconds": 3478
+    }
+  ],
+  "maxims": [
+    {
+      "num": 1,
+      "title": "Multiple Perspectives",
+      "author": "Clifford Geertz",
+      "dates": "1926–2006",
+      "role": "Interpretive Anthropologist",
+      "quote": "The essential vocation of interpretive anthropology [and social sciences] is... to make available to us answers that others... have given, and thus to include them in the consultable record of what man has said.",
+      "takeaway": "Studying Islam sociologically does not mean collapsing differences into one 'true' essence; it means expanding the consultable record of how diverse Muslims have answered enduring questions."
+    },
+    {
+      "num": 2,
+      "title": "Reasonableness",
+      "author": "Imam Ali ibn Abi Talib",
+      "dates": "599–661",
+      "role": "Fourth Rashidun Caliph & First Shi'i Imam",
+      "quote": "Ask in order to understand, not in order to find fault, for the ignorant person who wants to understand resembles a knowledgeable person, while a person of knowledge who wants to find fault resembles an ignorant person.",
+      "takeaway": "Intellectual inquiry requires charitable curiosity rather than polemical scoring—especially when examining contested sectarian histories."
+    },
+    {
+      "num": 3,
+      "title": "One Reality",
+      "author": "Abu al-Hasan al-Ash'ari",
+      "dates": "874–936",
+      "role": "Founder of Ash'ari Kalam Theology",
+      "quote": "After their Prophet, the people disagreed about many things; some of them led others astray, while some dissociated themselves from others. Thus, they became distinct groups and disparate parties — except that Islam gathers them together and encompasses them all.",
+      "takeaway": "Disagreement and differentiation are historical facts from the first generation onward, yet all these groups remain stars within the same encompassing sky."
+    }
+  ],
+  "sectOverview": [
+    {
+      "family": "Communal & succession traditions",
+      "color": "#0d9488",
+      "summary": "Communities shaped by distinct accounts of religious authority, succession and belonging. Internal diversity remains substantial.",
+      "branches": [
+        {
+          "name": "Sunni",
+          "note": "A broad tradition recognizing the early caliphate and developing diverse legal, theological and spiritual schools."
+        },
+        {
+          "name": "Twelver (Ithna ʿAshari)",
+          "note": "Largest Shi'i branch; recognizes 12 Imams culminating in the Occultation of Muhammad al-Mahdi; includes Usuli and Akhbari jurisprudential schools."
+        },
+        {
+          "name": "Ismaʿili",
+          "note": "Shiʿi traditions tracing the Imamate through Ismaʿil ibn Jaʿfar’s lineage; include Nizari and Mustaʿli-Tayyibi communities."
+        },
+        {
+          "name": "Zaydi",
+          "note": "Shiʿi tradition recognizing Zayd ibn ʿAli and eligible learned, active descendants of Hasan or Husayn as potential Imams; historically significant in Yemen."
+        },
+        {
+          "name": "Ibadi",
+          "note": "Distinct early Islamic tradition with historic communities in Oman and North and East Africa; its adherents do not generally identify as Kharijite."
+        }
+      ]
+    },
+    {
+      "family": "Jurisprudence (madhhab)",
+      "color": "#d97706",
+      "summary": "Traditions of legal interpretation; a legal school is a different dimension from communal identity or theology.",
+      "branches": [
+        {
+          "name": "Hanafi",
+          "note": "Founded on Abu Hanifa (699–767); prominent across South Asia, Turkey, Central Asia, and the Levant."
+        },
+        {
+          "name": "Maliki",
+          "note": "Founded on Malik ibn Anas (711–795); emphasizes Medinan communal practice; dominant across North and West Africa."
+        },
+        {
+          "name": "Shafi'i",
+          "note": "Founded on al-Shafi'i (767–820); systematized usul al-fiqh; prominent in Southeast Asia, East Africa, and Egypt."
+        },
+        {
+          "name": "Hanbali",
+          "note": "Founded on Ahmad ibn Hanbal (780–855); emphasizes hadith textualism; influential in the Arabian Peninsula."
+        },
+        {
+          "name": "Jaʿfari",
+          "note": "Twelver Shiʿi legal tradition developed through reports attributed to the Imams and later juristic reasoning."
+        },
+        {
+          "name": "Zaydi law",
+          "note": "Zaydi jurisprudential traditions, historically prominent in Yemen."
+        },
+        {
+          "name": "Ibadi law",
+          "note": "Legal scholarship within the Ibadi tradition."
+        }
+      ]
+    },
+    {
+      "family": "Theology & metaphysics",
+      "color": "#2563eb",
+      "summary": "Schools and approaches to doctrine, revelation, divine attributes and religious knowledge.",
+      "branches": [
+        {
+          "name": "Ashʿari",
+          "note": "Sunni tradition of systematic kalām associated with Abu al-Hasan al-Ashʿari."
+        },
+        {
+          "name": "Maturidi",
+          "note": "Sunni theological tradition associated with Abu Mansur al-Maturidi, often connected historically with Hanafi institutions."
+        },
+        {
+          "name": "Athari / traditionalist",
+          "note": "Scripture- and tradition-centered approaches to theology; associated with Hanbali scholarship, among others."
+        },
+        {
+          "name": "Imami kalām",
+          "note": "Twelver Shiʿi theological traditions that address divine justice, the Imamate and questions of reason and revelation."
+        },
+        {
+          "name": "Ismaʿili philosophical theology",
+          "note": "Approaches to revelation, interpretation and the Imamate drawing on varied philosophical and esoteric traditions."
+        }
+      ]
+    },
+    {
+      "family": "Spiritual lineages (ṭarīqa)",
+      "color": "#7c3aed",
+      "summary": "Sufi orders and spiritual traditions often cross communal, legal and regional boundaries.",
+      "branches": [
+        {
+          "name": "Chishti",
+          "note": "Major South Asian order known for hospitality, music (qawwali), and ethical openness."
+        },
+        {
+          "name": "Qadiriyyah",
+          "note": "One of the oldest global orders, attributed to 'Abd al-Qadir al-Jilani (d. 1166)."
+        },
+        {
+          "name": "Naqshbandi",
+          "note": "Emphasizes silent dhikr and scholarly sobriety across Central Asia, Anatolia, and South Asia."
+        },
+        {
+          "name": "Mawlawi (Mevlevi)",
+          "note": "Inspired by Jalal al-Din Rumi (d. 1273) in Konya."
+        },
+        {
+          "name": "Suhrawardiyya, Shadhili, Tijaniyyah, Muridiyya, Bektashi, Oveyssi",
+          "note": "Major regional orders shaping North/West Africa, Anatolia, Iran, and South Asia."
+        }
+      ]
+    },
+    {
+      "family": "Reform & renewal movements",
+      "color": "#b45309",
+      "summary": "Movements that reconfigure religious practice, education and authority; these can exist within wider religious affiliations.",
+      "branches": [
+        {
+          "name": "Barelvi",
+          "note": "South Asian Sunni movement emphasizing Prophetic devotion and Sufi intercessory practices."
+        },
+        {
+          "name": "Deobandi",
+          "note": "South Asian Hanafi reform movement founded at Darul Uloom Deoband (1866) emphasizing scholarly textual rigor."
+        },
+        {
+          "name": "Salafi",
+          "note": "Diverse reform orientations that emphasize the early Muslim generations and scriptural precedent."
+        },
+        {
+          "name": "Messianic movements",
+          "note": "Examples include Mahdavia, Zikri and Ahmadiyya. Their self-understandings differ and the boundaries of Muslim belonging are contested."
+        }
+      ]
+    },
+    {
+      "family": "Epistemic orientation & self-identification",
+      "color": "#475569",
+      "summary": "Labels about interpretive authority or self-identification; these are not necessarily communal or legal schools.",
+      "branches": [
+        {
+          "name": "Usuli",
+          "note": "Twelver approach emphasizing juristic inference and principles of jurisprudence alongside the transmitted sources."
+        },
+        {
+          "name": "Akhbari",
+          "note": "Twelver approach emphasizing the authority of transmitted reports from the Imams and criticizing certain forms of juristic inference."
+        },
+        {
+          "name": "Quranist",
+          "note": "Diverse orientations that prioritize the Qurʾan and question the normative authority of classical hadith collections."
+        },
+        {
+          "name": "Non-denominational / just Muslim",
+          "note": "Self-identification that does not require a Sunni, Shiʿi or other sectarian label."
+        }
+      ]
+    },
+    {
+      "family": "Related communities & historical boundary cases",
+      "color": "#64748b",
+      "summary": "Distinct traditions and contested cases are included to study historical connections and classification, not to assign identities against their members' self-understanding.",
+      "branches": [
+        {
+          "name": "Alawi",
+          "note": "Historically distinct esoteric tradition associated with Ibn Nusayr and Alid reverence; community identities vary."
+        },
+        {
+          "name": "Alevi",
+          "note": "Diverse Anatolian traditions with Alid devotion and distinctive religious practices; not synonymous with Alawi."
+        },
+        {
+          "name": "Druze",
+          "note": "Distinct religious community with historical origins in the Fatimid Ismaʿili milieu; inclusion here denotes historical connection, not classification as a Shiʿi sect."
+        },
+        {
+          "name": "Nation of Islam",
+          "note": "African American religious movement with distinctive teachings and a contested relationship to other Muslim traditions."
+        }
+      ]
+    }
+  ],
+  "epistemologySources": [
+    {
+      "name": "Parents and Family",
+      "category": "Social & Relational"
+    },
+    {
+      "name": "Friends and Peers",
+      "category": "Social & Relational"
+    },
+    {
+      "name": "Maulana and Ulama",
+      "category": "Institutional & Scholarly"
+    },
+    {
+      "name": "Scriptures and Religious Texts",
+      "category": "Textual & Ritual"
+    },
+    {
+      "name": "Religious Events and Rituals",
+      "category": "Textual & Ritual"
+    },
+    {
+      "name": "Formal Education Institutions",
+      "category": "Institutional & Scholarly"
+    },
+    {
+      "name": "Informal Study Circles",
+      "category": "Institutional & Scholarly"
+    },
+    {
+      "name": "Rational Introspection",
+      "category": "Personal & Reflective"
+    },
+    {
+      "name": "Mystical Insights",
+      "category": "Personal & Reflective"
+    },
+    {
+      "name": "Experiential Reflection",
+      "category": "Personal & Reflective"
+    },
+    {
+      "name": "Social Argumentations",
+      "category": "Social & Relational"
+    },
+    {
+      "name": "Media and Social Media",
+      "category": "Institutional & Scholarly"
+    }
+  ],
+  "boundaryCases": [
+    {
+      "id": "yazid",
+      "name": "Yazid ibn Mu'awiya ibn Abi Sufyan",
+      "dates": "646–683 CE",
+      "role": "Umayyad caliph (680–683)",
+      "region": "Damascus, Umayyad Caliphate",
+      "monogram": "YM",
+      "accent": "#b91c1c",
+      "question": "Muslim or not?",
+      "embraced": "Ruled as Commander of the Faithful (Amir al-Mu'minin) and prayed in the Mosque of Damascus.",
+      "contested": "Widely condemned across Shi'i and many Sunni sources for the massacre of Imam Husayn at Karbala (680), the sack of Medina, and the siege of Mecca. Raises the classic theological test: do grave political and moral crimes expel a ruler from Islam?",
+      "atlasNode": ""
+    },
+    {
+      "id": "ismail",
+      "name": "Shahanshah Ismail I",
+      "dates": "1487–1524 CE",
+      "role": "Founder of the Safavid Dynasty of Iran",
+      "region": "Tabriz, Safavid Iran",
+      "monogram": "SI",
+      "accent": "#0d9488",
+      "question": "Muslim or not?",
+      "embraced": "Established Twelver Shi'ism as the state religion of Iran and framed his dynasty through Sufi-Shi'i devotion.",
+      "contested": "In his Turkish poetry (pen name Khata'i), he used ecstatic Qizilbash language claiming near-divine or messianic status, while waging violent campaigns against Sunni rivals. Tests the boundary between ecstatic mysticism, state-building, and orthodoxy.",
+      "atlasNode": ""
+    },
+    {
+      "id": "ibnsina",
+      "name": "Ibn Sina (Avicenna)",
+      "dates": "980–1037 CE",
+      "role": "Canonical Polymath Philosopher & Physician",
+      "region": "Bukhara / Isfahan, Iran",
+      "monogram": "IS",
+      "accent": "#2563eb",
+      "question": "Muslim or not?",
+      "embraced": "Deeply engaged with Qur'anic commentary, prophecy, and Islamic metaphysics while shaping centuries of madrasa logic and theology.",
+      "contested": "Al-Ghazali's Tahafut al-Falasifa famously accused philosophers of disbelief (kufr) on three doctrines: the eternity of the world, God's knowledge of particulars, and bodily resurrection. Tests whether philosophical heterodoxy overrides lived Muslim identity.",
+      "atlasNode": "Ibn Sina"
+    },
+    {
+      "id": "ibntaymiyyah",
+      "name": "Ibn Taymiyyah",
+      "dates": "1263–1328 CE",
+      "role": "Muhaddith — 'Shaykh al-Islam,' Syria",
+      "region": "Damascus & Cairo, Mamluk Sultanate",
+      "monogram": "IT",
+      "accent": "#7c3aed",
+      "question": "Muslim or not?",
+      "embraced": "Revered by many Sunnis as a towering jurist, reformer, and defender of scriptural purity.",
+      "contested": "Imprisoned multiple times by fellow Sunni Mamluk jurists for his critiques of shrine visitation, Ash'ari figurative interpretation, and divorce rulings, and rejected by many Sufis and Shi'is. Tests how even self-styled defenders of orthodoxy face mutual takfir.",
+      "atlasNode": "Ibn Taymiyyah"
+    },
+    {
+      "id": "obama",
+      "name": "Barack Hussein Obama II",
+      "dates": "1961–present",
+      "role": "44th President of the United States",
+      "region": "United States",
+      "monogram": "BO",
+      "accent": "#475569",
+      "question": "Muslim or not?",
+      "embraced": "Explicitly self-identifies as a practicing Christian and does not claim Muslim identity.",
+      "contested": "Despite explicit self-identification as Christian, millions of people in polls ascribed Muslim identity to him based on his middle name, Kenyan father's heritage, and childhood years in Indonesia. Cleanly isolates the sociological gap between ascribed and embraced identity.",
+      "atlasNode": ""
+    }
+  ],
+  "workingDefinition": {
+    "islam": [
+      "A revelationary process involving pre-text, text, cross-text, and context",
+      "That is stabilized, understood, interpreted, and practiced in different external spaces and times",
+      "Through specific networks, relations, objects, materiality, concepts, and experiences",
+      "By a collectivity that is differently situated in social space and conceptual time."
+    ],
+    "muslims": [
+      "Intentional agents that have vested, existential stakes in Islam",
+      "Have a positive valency attached to Islam",
+      "And are identified as being so either by other selves (ascribed) or by own self (embraced)."
+    ]
+  },
+  "sourcesCatalog": {
+    "textual": [
+      {
+        "title": "Qur'an & Qur'anic Tafsir",
+        "desc": "Scriptural recitations, manuscripts, and multi-layered exegesis across eras and schools."
+      },
+      {
+        "title": "Sirat / Biographies & Histories",
+        "desc": "Prophetic biographies (sira), chronicles (tarikh), and biographical dictionaries (tabaqat)."
+      },
+      {
+        "title": "Hadith / Akhbar & Fiqh Texts",
+        "desc": "Transmitted reports of Prophetic and Imami sayings paired with substantive legal manuals and usul al-fiqh."
+      },
+      {
+        "title": "Kalam, Falsafa & Mysticism",
+        "desc": "Speculative theology, Peripatetic and Illuminationist philosophy, and Sufi treatises."
+      },
+      {
+        "title": "Poetry, Literature & Aesthetics",
+        "desc": "Arabic, Persian, Turkish, and Urdu verse, adab prose, and aesthetic treatises."
+      },
+      {
+        "title": "Administrative Documents",
+        "desc": "Tax papyri, court registers (sijillat), endowment deeds (waqf), and chancery letters."
+      },
+      {
+        "title": "Non-Islamic Sources",
+        "desc": "Syriac, Greek, Armenian, Coptic, Latin, and Chinese chronicles offering external triangulation."
+      }
+    ],
+    "mobile": [
+      {
+        "title": "Coins & Seals",
+        "desc": "Epigraphic gold dinars and silver dirhams tracing early caliphal ideology and shifts in minting."
+      },
+      {
+        "title": "Textiles & Clothes",
+        "desc": "Tiraz ceremonial fabrics, scholarly robes, and regional dress signaling rank and devotion."
+      },
+      {
+        "title": "Weapons & Armor",
+        "desc": "Inscribed blades, shields, and military gear reflecting craft networks and chivalric codes."
+      },
+      {
+        "title": "Carts, Crafts & Ships",
+        "desc": "Ceramics, astrolabes, calligraphy tools, and Indian Ocean dhow technologies carrying ideas alongside trade."
+      }
+    ],
+    "immobile": [
+      {
+        "title": "Mosques & Shrines",
+        "desc": "Qibla orientations, dome geometry, and pilgrimage complexes anchoring collective memory."
+      },
+      {
+        "title": "Palaces & Castles",
+        "desc": "Imperial courts (Damascus, Baghdad, Cordoba, Isfahan, Delhi) sponsoring translation and scholarship."
+      },
+      {
+        "title": "Houses, Graves & Cities",
+        "desc": "Urban quarters, madrasas, tombstones, and commercial caravanserais structuring everyday life."
+      }
+    ]
+  },
+  "earliestSources": [
+    {
+      "year": 632,
+      "label": "Death of Prophet Muhammad",
+      "author": "Historical event",
+      "type": "Anchor",
+      "dateType": "Historical event",
+      "detail": "Baseline for comparison; the distance to another marker is not a measure of reliability."
+    },
+    {
+      "year": 692,
+      "label": "Dome of the Rock inscriptions (691–692 CE)",
+      "author": "Umayyad monument, Jerusalem",
+      "type": "Inscription",
+      "dateType": "Dated material evidence",
+      "detail": "A first-century AH inscription with Qurʾanic passages and theological statements. Earlier material and non-Muslim textual evidence also survive.",
+      "source": "https://www.cambridge.org/core/books/abs/cambridge-companion-to-the-quran/inscriptions-in-art-and-architecture/8B94B2FEC63E14A8447547668BCE0FED"
+    },
+    {
+      "year": 750,
+      "label": "Topkapi Qurʾan manuscript (approx. eighth century)",
+      "author": "Early Qurʾanic codex",
+      "type": "Scripture",
+      "dateType": "Approximate manuscript date",
+      "detail": "A nearly complete early codex; older manuscript fragments survive. The date is an approximate manuscript attribution, not the date of revelation or codification."
+    },
+    {
+      "year": 750,
+      "label": "Kitāb Sulaym ibn Qays (disputed dating)",
+      "author": "Attributed to Sulaym ibn Qays",
+      "type": "Shi'i Hadith",
+      "dateType": "Indicative, disputed composition date",
+      "detail": "A layered compilation associated with early Shiʿi traditions; attribution, dating and later editorial strata are debated. The plotted year is an illustrative teaching estimate, not a securely dated surviving manuscript."
+    },
+    {
+      "year": 768,
+      "label": "Sirat Rasul Allah (Ibn Ishaq, d. 768)",
+      "author": "Survived via Ibn Hisham (d. 833) & al-Tabari (d. 923)",
+      "type": "Biography",
+      "detail": "Ibn Ishaq’s biographical work survives principally through later recensions and quotations, including Ibn Hisham and al-Tabari. The marker denotes the compiler’s death, not a surviving manuscript.",
+      "dateType": "Compiler’s death date"
+    },
+    {
+      "year": 795,
+      "label": "Muwatta Imam Malik (d. 795)",
+      "author": "Malik ibn Anas",
+      "type": "Sunni Hadith/Fiqh",
+      "detail": "Early Medinan legal-hadith compilation, transmitted through multiple recensions; the marker is Malik’s death.",
+      "dateType": "Compiler’s death date"
+    },
+    {
+      "year": 870,
+      "label": "Sahih al-Bukhari (d. 870)",
+      "author": "Muhammad al-Bukhari",
+      "type": "Canonical Sunni Hadith",
+      "detail": "Major Sunni hadith collection whose canonical status developed over time; the marker is the compiler’s death.",
+      "dateType": "Compiler’s death date"
+    },
+    {
+      "year": 923,
+      "label": "Tarikh al-Rusul wa al-Muluk (d. 923)",
+      "author": "Abu Ja'far al-Tabari",
+      "type": "Universal History",
+      "detail": "A major universal chronicle preserving multiple transmitted accounts; the marker is the compiler’s death.",
+      "dateType": "Compiler’s death date"
+    },
+    {
+      "year": 941,
+      "label": "Kitab al-Kafi (d. 941)",
+      "author": "Muhammad ibn Ya'qub al-Kulayni",
+      "type": "Canonical Shi'i Hadith",
+      "detail": "One of the four canonical Twelver hadith collections; the marker is the compiler’s death.",
+      "dateType": "Compiler’s death date"
+    }
+  ],
+  "westernApproaches": [
+    {
+      "phase": 1,
+      "era": "600s–1600s",
+      "name": "Polemical Approach",
+      "desc": "Medieval Christian and Byzantine apologists treated Islam as a heresy or rival empire rather than a scholarly object of inquiry."
+    },
+    {
+      "phase": 2,
+      "era": "1700s",
+      "name": "Descriptive Approach",
+      "desc": "Enlightenment travelers, Orientalist philologists, and translators began cataloging Islamic texts, customs, and histories with growing empirical interest."
+    },
+    {
+      "phase": 3,
+      "era": "1850s",
+      "name": "Source-Critical Approach",
+      "desc": "Nineteenth-century European historians applied Biblical philology and textual stratification to the Qur'an and early chronicles (e.g., Nöldeke, Muir)."
+    },
+    {
+      "phase": 4,
+      "era": "1890s",
+      "name": "Tradition-Critical Approach",
+      "desc": "Scholars such as Goldziher and later Schacht interrogated hadith isnads, arguing many reports reflected 8th–9th century legal and political debates."
+    },
+    {
+      "phase": 5,
+      "era": "1970s",
+      "name": "Radical-Revisionist Approach",
+      "desc": "Wansbrough, Crone, and Cook questioned the reliability of the entire Arabic literary archive, proposing late canonization outside the Hejaz."
+    },
+    {
+      "phase": 6,
+      "era": "2000s",
+      "name": "Liberal-Revisionist Approach",
+      "desc": "Integrates early Qur'anic manuscripts, epigraphy, papyri, and Late Antique context to test claims selectively rather than rejecting all tradition wholesale."
+    },
+    {
+      "phase": 7,
+      "era": "2010s–present",
+      "name": "Postcolonial & Eurocritical Approaches",
+      "desc": "Interrogates how colonial power, secularism, and Protestant definitions of 'religion' shaped Western categories of Islamic studies (e.g., Talal Asad, Shahab Ahmed)."
+    },
+    {
+      "phase": 8,
+      "era": "1970s–present",
+      "name": "Internalist-Differentiation Approaches",
+      "desc": "Studies Islamic traditions from within their own evolving internal debates, legal logics, and sectarian plurality rather than measuring them against an external norm."
+    }
+  ],
+  "arabiaContext": {
+    "hubs": [
+      {
+        "name": "Mecca",
+        "lat": 21.4225,
+        "lng": 39.8262,
+        "role": "Quraysh sanctuary (Kaaba) & caravan hub in the Hejaz",
+        "power": "Hejaz"
+      },
+      {
+        "name": "Medina (Yathrib)",
+        "lat": 24.4672,
+        "lng": 39.6112,
+        "role": "Agricultural oasis with Arab and Jewish tribes; site of the Hijra (622 CE)",
+        "power": "Hejaz"
+      },
+      {
+        "name": "Constantinople",
+        "lat": 41.0082,
+        "lng": 28.9784,
+        "role": "Eastern Roman (Byzantine) imperial capital",
+        "power": "Byzantine"
+      },
+      {
+        "name": "Damascus",
+        "lat": 33.5138,
+        "lng": 36.2765,
+        "role": "Major Syrian trade city; later Umayyad capital",
+        "power": "Byzantine"
+      },
+      {
+        "name": "Jerusalem",
+        "lat": 31.7683,
+        "lng": 35.2137,
+        "role": "Sacred Abrahamic center & first qibla",
+        "power": "Byzantine"
+      },
+      {
+        "name": "Ctesiphon (Seleucia)",
+        "lat": 33.0936,
+        "lng": 44.5808,
+        "role": "Sasanian Persian imperial capital on the Tigris",
+        "power": "Persian"
+      },
+      {
+        "name": "Al-Hirah",
+        "lat": 31.8833,
+        "lng": 44.45,
+        "role": "Capital of the Arab Lakhmid kingdom (Persian clients)",
+        "power": "Persian"
+      },
+      {
+        "name": "Ghassanid Syria (Jabiya)",
+        "lat": 32.89,
+        "lng": 36.02,
+        "role": "Arab Christian Ghassanid confederation (Byzantine clients)",
+        "power": "Byzantine"
+      },
+      {
+        "name": "Marib / Himyar",
+        "lat": 15.462,
+        "lng": 45.325,
+        "role": "South Arabian trade & hydraulic civilization",
+        "power": "Himyar"
+      },
+      {
+        "name": "Axum",
+        "lat": 14.1211,
+        "lng": 38.7234,
+        "role": "Christian Abyssinian kingdom; refuge of the First Migration (614/615 CE)",
+        "power": "Axum"
+      }
+    ],
+    "sociology": {
+      "Environment & Economy": [
+        "Harsh physical environment acting as a social actor",
+        "Wired psyche and naturalized ecological rhythms",
+        "Nomadism (Bedouin mobility) & pastoralism (camels, horses, goats, sheep)",
+        "Mercantilism connecting Nabataean and Silk Road caravan routes",
+        "Peripheral to the Byzantine and Sasanian geopolitical great powers"
+      ],
+      "Social Structure & Lineage": [
+        "Tribalism and acute honor of lineages (nasab)",
+        "Sacred truces and sanctuaries (Harams) enabling commerce",
+        "Endemic inter-tribal raiding and warfare",
+        "Ethnic supremacy, patriarchy, and patrilinealism",
+        "Widespread slavery, clientage, and patronages (mawali)"
+      ],
+      "Culture & Literacy": [
+        "Flexible / lax pre-Islamic sexual and marital mores",
+        "Limited literacy alongside Greek, Aramaic, and Safaitic scripts",
+        "Exquisite oral culture centered on high-status Arabic poetry"
+      ]
+    },
+    "religion": {
+      "Ritual & Worldview": [
+        "Mythogenic psychic context",
+        "Idol worship and stone monumentalism around sanctuaries",
+        "Magic, divination, superstitions, and soothsayers (kuhhan)",
+        "Ancestor veneration and tribal memory"
+      ],
+      "Taxonomic Debates & Neighbors": [
+        "Paganism? Polytheism? Or potentially Henotheism (Allah as supreme creator above lesser mediators)?",
+        "Presence of Jews, Christians, Sabians, and Zoroastrians (People of the Book)",
+        "Hanifiyya: radical Abrahamic monotheists rejecting idols before Muhammad"
+      ],
+      "Structural Absences Before Revelation": [
+        "No universal, spatialized afterlife or Day of Judgment",
+        "No universal divine law or codified commandments",
+        "No institutionalized revealed religion or Arabian legacy of prophets"
+      ]
+    }
+  },
+  "propheticTimeline": [
+    {
+      "year": "569",
+      "phase": "Birth to Revelation",
+      "title": "Year of the Elephant",
+      "detail": "Abraha's failed Aksumite expedition toward Mecca."
+    },
+    {
+      "year": "570",
+      "phase": "Birth to Revelation",
+      "title": "Birth of Prophet Muhammad",
+      "detail": "Born into Banu Hashim of the Quraysh tribe in Mecca."
+    },
+    {
+      "year": "577–578",
+      "phase": "Birth to Revelation",
+      "title": "Orphanhood",
+      "detail": "Deaths of his mother Aminah (577) and grandfather 'Abd al-Muttalib (578); raised by uncle Abu Talib."
+    },
+    {
+      "year": "595",
+      "phase": "Birth to Revelation",
+      "title": "Marriage to Khadijah",
+      "detail": "Partnership with prominent Meccan merchant Khadijah bint Khuwaylid."
+    },
+    {
+      "year": "610",
+      "phase": "Revelation to Hijra",
+      "title": "First Revelation (Cave of Hira)",
+      "detail": "Beginning of piecemeal Qur'anic revelation at age 40."
+    },
+    {
+      "year": "611–613",
+      "phase": "Revelation to Hijra",
+      "title": "Private & Public Da'wah",
+      "detail": "Transition from intimate circle preaching (611) to open public proclamation in Mecca (613)."
+    },
+    {
+      "year": "614–615",
+      "phase": "Revelation to Hijra",
+      "title": "Migration to Abyssinia & Conversions",
+      "detail": "First migration to Christian Axum (614); conversions of Hamza and 'Umar (615)."
+    },
+    {
+      "year": "616–619",
+      "phase": "Revelation to Hijra",
+      "title": "Boycott & Year of Sorrow",
+      "detail": "Quraysh social/economic boycott (616–618); deaths of Khadijah and Abu Talib and journey to Ta'if (619)."
+    },
+    {
+      "year": "621–622",
+      "phase": "Revelation to Hijra",
+      "title": "Isra/Mi'raj & Pledges of 'Aqabah",
+      "detail": "Night Journey & Ascension, Pledges of 'Aqabah, and the Hijra (migration) to Medina."
+    },
+    {
+      "year": "624–627",
+      "phase": "Hijra Onwards",
+      "title": "Badr, Uhud & Khandaq",
+      "detail": "Decisive military confrontations between the Medinan community and Meccan Quraysh."
+    },
+    {
+      "year": "628",
+      "phase": "Hijra Onwards",
+      "title": "Treaty of Hudaybiyyah",
+      "detail": "Diplomatic truce transforming Meccan-Medinan relations and opening Arabian alliances."
+    },
+    {
+      "year": "629–630",
+      "phase": "Hijra Onwards",
+      "title": "Conquest of Mecca & Tabuk",
+      "detail": "Peaceful entry into Mecca and purification of the Kaaba (630); expedition to Tabuk."
+    },
+    {
+      "year": "631–632",
+      "phase": "Hijra Onwards",
+      "title": "Farewell Pilgrimage & Passing",
+      "detail": "Farewell sermon (632) and death of the Prophet in Medina, igniting the question of succession."
+    }
+  ],
+  "decisionTree": {
+    "id": "root",
+    "label": "Muhammad",
+    "note": "Every historical, theological, and sociological account of Islam begins with an explicit or implicit answer to the question of Prophetic reality.",
+    "children": [
+      {
+        "id": "did-not-exist",
+        "label": "Did Not Exist",
+        "note": "Ultra-skeptical minority hypothesis questioning whether a historical Arabian prophet named Muhammad existed.",
+        "children": [
+          {
+            "id": "umayyad-myth",
+            "label": "Umayyad Myth (685–705)",
+            "note": "Suggests 'Muhammad' ('the praised one') originated as a Christological epithet or imperial Umayyad construct under 'Abd al-Malik—widely rejected by mainstream historians due to early non-Islamic attestations (e.g., 634 CE Doctrina Jacobi) and radiocarbon-dated manuscripts."
+          }
+        ]
+      },
+      {
+        "id": "existed",
+        "label": "Existed Historically",
+        "note": "Overwhelming historical consensus across Muslim and secular scholarship: Muhammad was a real 7th-century Arabian figure.",
+        "children": [
+          {
+            "id": "no-transcendence",
+            "label": "Did Not Claim Real Transcendence",
+            "note": "Assumes Muhammad was a purely political or literary reformer whose followers later mythologized his message.",
+            "children": [
+              {
+                "id": "symbolism",
+                "label": "Symbolism Taken Literally",
+                "note": "Reads vivid revelatory language as rhetorical metaphor that later audiences mistook for literal divine speech."
+              },
+              {
+                "id": "poet-leader",
+                "label": "Poet-Leader Mistaken for Prophet",
+                "note": "Views him as a charismatic Arabian unifier whose poetic cadence was retrospectively elevated into prophecy."
+              }
+            ]
+          },
+          {
+            "id": "claimed-transcendence",
+            "label": "Claimed Real Transcendence",
+            "note": "Acknowledges that Muhammad genuinely presented his message as divine revelation—leading to nine distinct interpretive branches:",
+            "children": [
+              {
+                "id": "mentally-ill",
+                "label": "Mentally Ill",
+                "note": "19th-century medicalizing / clinical-reductionist hypotheses (e.g., epilepsy) that struggle to explain coherent 23-year legal and poetic output."
+              },
+              {
+                "id": "pathologically-sane",
+                "label": "Pathologically Sane",
+                "note": "Extreme cognitive focus or altered visionary states operating alongside intact practical statecraft."
+              },
+              {
+                "id": "cunning-deceiver",
+                "label": "Cunning Deceiver",
+                "note": "Classic medieval polemical trope framing revelation as deliberate fraud for power—challenged by decades of persecution in Mecca."
+              },
+              {
+                "id": "noble-liar",
+                "label": "Noble Liar",
+                "note": "Platonic 'noble myth' reading: fabricating divine authority in order to unite fractured tribes under an ethical law."
+              },
+              {
+                "id": "porous-selfhood",
+                "label": "Porous Selfhood",
+                "note": "Drawing on Charles Taylor's A Secular Age: a pre-modern self genuinely open to cosmic and spiritual agencies beyond the modern 'buffered self.'"
+              },
+              {
+                "id": "satanic",
+                "label": "Satanic",
+                "note": "Traditional theological counter-claim acknowledging supernatural agency while attributing it to a malevolent source."
+              },
+              {
+                "id": "prophet",
+                "label": "Prophet (Divine Revelation)",
+                "note": "The confessional Islamic framework: authentic communication from God mediated through Gabriel to the final Messenger."
+              },
+              {
+                "id": "active-intellect",
+                "label": "Active Intellect (Falsafa)",
+                "note": "Al-Farabi and Ibn Sina's philosophical model: the prophet's perfected intellect conjoins with the cosmic Active Intellect and translates universal truth into symbolic language."
+              },
+              {
+                "id": "mystery",
+                "label": "??? (Open / Apophatic)",
+                "note": "Leaves open the epistemological limit of historical method—acknowledging what empirical inquiry can and cannot adjudicate."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dinDimensions": [
+    {
+      "id": "islam",
+      "title": "Islam — Submission",
+      "metaphor": "The Fortress (Outer Wall)",
+      "axis": "Body • Activity • Enacted • Social",
+      "specialists": "Fuqaha / Jurisprudence / Government",
+      "chain": "Hadith → Isnad → Matn",
+      "reality": "Social Reality — beyond the physical",
+      "verse": "Qur'an 49:13 — 'We have created you from male and female and made you peoples and tribes that you may know one another.'",
+      "color": "#1e293b"
+    },
+    {
+      "id": "iman",
+      "title": "Iman — Faith",
+      "metaphor": "The House (Interior Structure)",
+      "axis": "Mind • Understanding • Articulated • Cognitive",
+      "specialists": "Mutakallimun / Theologians / Philosophers",
+      "chain": "Qur'an → Tafsir → Kalam",
+      "reality": "Linguistic Reality — beyond the concrete",
+      "verse": "Qur'an 3:190 — 'Indeed, in the creation of the heavens and the earth... are signs for those of understanding.'",
+      "color": "#0d9488"
+    },
+    {
+      "id": "ihsan",
+      "title": "Ihsan — Beauty & Excellence",
+      "metaphor": "The Bedroom (Intimate Core)",
+      "axis": "Heart • Love • Felt • Spiritual",
+      "specialists": "Irfan / Sufis / Poets",
+      "chain": "Seerah → Akhlaq → Batin",
+      "reality": "Ultimate Reality — beyond ignorance",
+      "verse": "Qur'an 2:156 — 'Indeed we belong to God, and indeed to Him we shall return.'",
+      "color": "#d97706"
+    }
+  ],
+  "saqifahMatrix": {
+    "columns": [
+      {
+        "id": "rafidi",
+        "label": "Succession rejectionist",
+        "accent": "#0f766e",
+        "tag": "Shiʿi-oriented pole · historically labelled Rāfiḍī (polemical)"
+      },
+      {
+        "id": "kabuli",
+        "label": "Critical / conciliatory",
+        "accent": "#0284c7",
+        "tag": "Shiʿi-oriented pole · original scheme: Kabuli"
+      },
+      {
+        "id": "rashidun",
+        "label": "Caliphal consensus",
+        "accent": "#d97706",
+        "tag": "Sunni-oriented pole · Rashidun legitimacy"
+      },
+      {
+        "id": "nasibi",
+        "label": "Anti-Alid pole",
+        "accent": "#b91c1c",
+        "tag": "Historically labelled Nāṣibī (polemical)"
+      }
+    ],
+    "rows": [
+      {
+        "dim": "Nature of Saqifah",
+        "rafidi": "Planned in bad faith — a premeditated coup to divert succession from Imam Ali.",
+        "kabuli": "Spontaneous in bad faith (or opportunistic seizure of authority).",
+        "rashidun": "Spontaneous in good faith — an urgent meeting to prevent tribal civil war after the Prophet's passing.",
+        "nasibi": "Legitimate rejection of Hashimid privilege; Ali had no special claim."
+      },
+      {
+        "dim": "Treatment of Imam Ali",
+        "rafidi": "Threatening Ali directly with force to extract allegiance.",
+        "kabuli": "Commanding Ali to comply with the newly formed consensus.",
+        "rashidun": "Ali was initially hesitant/unwilling due to grief, then reconciled and cooperated.",
+        "nasibi": "Ali is portrayed as reluctant, divisive, or politically uncooperative."
+      },
+      {
+        "dim": "Status of Fatima al-Zahra",
+        "rafidi": "Fatima suffered fatal violence during the confrontation at her home.",
+        "kabuli": "The household was threatened and deeply alienated over Fadak and succession.",
+        "rashidun": "Fatima died of profound grief for her father; quietism and apologetic explanations offered regarding Fadak.",
+        "nasibi": "Dismissive portrayal framing the household's claims as egotistic or unworthy."
+      },
+      {
+        "dim": "Allegiance (Bay'ah)",
+        "rafidi": "Ali was led under duress and never gave genuine allegiance.",
+        "kabuli": "Ali withheld allegiance during Fatima's lifetime and gave it afterward to preserve communal unity.",
+        "rashidun": "Ali willingly gave bay'ah and served as a respected advisor to the first three caliphs.",
+        "nasibi": "Ali gave allegiance only for ulterior or self-interested political reasons."
+      },
+      {
+        "dim": "Moral Assessment of Leadership",
+        "rafidi": "Abu Bakr and Umar viewed as actors pursuing political advantage from the beginning.",
+        "kabuli": "Abu Bakr and Umar viewed as companions corrupted by power after the Prophet's passing.",
+        "rashidun": "Abu Bakr and Umar revered as righteous, exemplary Sahaba from the beginning.",
+        "nasibi": "Ali evaluated negatively across multiple moral and political dimensions."
+      }
+    ]
+  },
+  "sunniComponents": [
+    {
+      "tab": "Kalam (Theology)",
+      "items": [
+        {
+          "title": "Mu'tazilites",
+          "dates": "Wasil ibn Ata (700–748)",
+          "detail": "Rationalist theology defending divine justice ('adl), human free will, and the createdness of the Qur'an."
+        },
+        {
+          "title": "Ash'arites",
+          "dates": "Abu al-Hasan al-Ash'ari (874–936)",
+          "detail": "Synthesized scriptural fidelity with rational kalām; affirmed uncreated divine speech and occasionalist causality."
+        },
+        {
+          "title": "Maturidites",
+          "dates": "Abu Mansur al-Maturidi (853–944)",
+          "detail": "Central Asian Hanafi theological school giving greater scope to rational ethics alongside Ash'arism."
+        }
+      ]
+    },
+    {
+      "tab": "Fiqh (Law)",
+      "items": [
+        {
+          "title": "The Four Enduring Madhhabs",
+          "dates": "700s–850s",
+          "detail": "Abu Hanifa (699–767), Malik ibn Anas (711–795), al-Shafi'i (767–820), and Ahmad ibn Hanbal (780–855)."
+        },
+        {
+          "title": "Other Classical Schools",
+          "dates": "800s–900s",
+          "detail": "Dawud al-Zahiri (815–883), al-Tabari's Jariri school (839–923), plus Awza'i, Laythi, and Thawri lineages."
+        },
+        {
+          "title": "Modern Salafi Currents",
+          "dates": "1700s/1900s–present",
+          "detail": "Bypassing late madhhab consensus in favor of direct return to Qur'an, hadith, and early generations (salaf)."
+        }
+      ]
+    },
+    {
+      "tab": "Hadith Canon",
+      "items": [
+        {
+          "title": "Sahih al-Bukhari & Sahih Muslim",
+          "dates": "810–875",
+          "detail": "Al-Bukhari (810–870) and Muslim ibn al-Hajjaj (822–875): the two highest-authority Sunni collections."
+        },
+        {
+          "title": "The Four Sunan Collections",
+          "dates": "817–915",
+          "detail": "Sunan Abu Dawood (817–889), Jami' al-Tirmidhi (824–892), Sunan al-Nasa'i (829–915), and Sunan Ibn Majah (824–887)."
+        }
+      ]
+    },
+    {
+      "tab": "Sufis & Falsafa",
+      "items": [
+        {
+          "title": "Major Sufi Thinkers",
+          "dates": "1100s–1600s",
+          "detail": "Suhrawardi (d. 1191), Ibn 'Arabi (d. 1240), Jalal al-Din Rumi (d. 1273), and Ahmad Sirhindi (d. 1624)."
+        },
+        {
+          "title": "Falsafa vs. Theological Critique",
+          "dates": "950–1328",
+          "detail": "Al-Farabi (d. 950), Ibn Sina (d. 1037), and Ibn Rushd (d. 1198) in dialectical tension with al-Ghazali (d. 1111) and Ibn Taymiyyah (d. 1328)."
+        }
+      ]
+    },
+    {
+      "tab": "Orthodoxy & Empires",
+      "items": [
+        {
+          "title": "Sunni Recentering (11th c.)",
+          "dates": "800s–1092",
+          "detail": "Consolidation of madrasa-backed Sunni orthodoxy under Seljuk vizier Nizam al-Mulk (1072–1092) and the Nizamiyya network."
+        },
+        {
+          "title": "Major Sunni Polities",
+          "dates": "632–1924",
+          "detail": "Rashidun (632–661), Umayyad (661–750; Cordoba to 1031), Abbasid (750–1258), Mamluk (1258–1517), and Ottoman (1517–1924)."
+        }
+      ]
+    }
+  ],
+  "sunniRevelationPositions": [
+    {
+      "school": "Mu'tazili",
+      "figures": "'Abd al-Jabbar",
+      "principle": "God's Speech is a created and generated arrangement of sounds and letters indicating God's just will (command, prohibition, information).",
+      "product": "The Arabic Qur'an is the created reproduction (hikaya) of God's created speech.",
+      "process": "God creates Arabic sounds and letters; angels hear and reproduce it for the Prophet; the Prophet recites it verbatim.",
+      "relation": "God's created speech is reproduced as the recitation of the Arabic Qur'an."
+    },
+    {
+      "school": "Ash'ari",
+      "figures": "al-Baqillani, al-Juwayni, al-Ghazali",
+      "principle": "God's Speech is an uncreated, eternal inner attribute (kalam nafsi) subsisting in God's Essence.",
+      "product": "The Arabic Qur'an is the created recitation (qira'a) or indicator (dalala) of God's uncreated speech.",
+      "process": "God causes Gabriel to hear His eternal speech and creates understanding of the Arabic composition (nazm); Gabriel recites to the Prophet.",
+      "relation": "God's uncreated speech is recited and heard with the recitation of the Arabic Qur'an."
+    },
+    {
+      "school": "Maturidi",
+      "figures": "al-Pazdawi, al-Nasafi",
+      "principle": "God's Speech is an uncreated, eternal attribute subsisting in God's Essence.",
+      "product": "The Arabic Qur'an is the created composition (manzum) or expression ('ibara) of God's uncreated speech.",
+      "process": "God composes the Arabic Qur'an in the Guarded Tablet or causes Gabriel to hear it with sounds and letters; Gabriel recites to the Prophet.",
+      "relation": "God's uncreated speech is recited and heard through the recitation of the Arabic Qur'an."
+    },
+    {
+      "school": "Hanbali / Athari",
+      "figures": "Qadiri Creed, Abu Ya'la",
+      "principle": "God's Speech is an uncreated, eternal attribute of sounds and letters subsisting in God's Essence.",
+      "product": "The Arabic Qur'an is ontologically identical to God's uncreated speech, while containing order and sequence.",
+      "process": "God recites the uncreated Arabic Qur'an to Gabriel; Gabriel recites it to the Prophet; the Prophet recites it verbatim.",
+      "relation": "God's uncreated speech is identical to the recitation of the Arabic Qur'an and heard from the reciter."
+    }
+  ],
+  "shiaSpectrum": [
+    {
+      "name": "Qizilbash",
+      "pos": 6,
+      "zone": "Divinity / High Cosmology",
+      "desc": "Early Safavid Qizilbash groups expressed intense sacral devotion toward the Shah; historical accounts and interpretations differ."
+    },
+    {
+      "name": "Alawi (historically Nusayri)",
+      "pos": 15,
+      "zone": "Divinity / High Cosmology",
+      "desc": "Esoteric tradition historically associated with Ibn Nusayr; some sources report a cosmic triad of meaning, name and gate. Theological descriptions and contemporary identities are not interchangeable."
+    },
+    {
+      "name": "Kaysanite",
+      "pos": 25,
+      "zone": "Messianic / Esoteric",
+      "desc": "Early followers of Muhammad ibn al-Hanafiyyah and Abu Hashim; pioneered ideas of Mahdism, occultation (ghayba), and return (raj'a)."
+    },
+    {
+      "name": "Early ghulāt (polemical category)",
+      "pos": 35,
+      "zone": "Messianic / Esoteric",
+      "desc": "Heresiographical sources attribute diverse extraordinary cosmological claims to early Kufan circles; the term ghulāt is a judgment of excess by other scholars."
+    },
+    {
+      "name": "Isma'ili",
+      "pos": 47,
+      "zone": "Neoplatonic Cosmology",
+      "desc": "Links the living Imam to cosmic intellects (Kuni/Qadar / Universal Intellect) as bearer of esoteric interpretation (ta'wil)."
+    },
+    {
+      "name": "Mufawwida",
+      "pos": 58,
+      "zone": "Delegated Creation",
+      "desc": "Held that God created the Prophet and Imams first and delegated the governance or creation of the cosmos to them."
+    },
+    {
+      "name": "Sufi / Irfan",
+      "pos": 70,
+      "zone": "Philosophical & Mystical",
+      "desc": "Twelver philosophical mysticism (e.g., Mulla Sadra, Ibn 'Arabi reception) viewing the Imam as the Perfect Human (al-insan al-kamil) without collapsing Creator into creature."
+    },
+    {
+      "name": "Muqaṣṣira (polemical label)",
+      "pos": 82,
+      "zone": "Humanist / Minimalist",
+      "desc": "A historical polemical label for those accused of diminishing the Imams' status. It does not designate a single organized school or imply that all those labelled denied infallibility."
+    },
+    {
+      "name": "Zaydi",
+      "pos": 93,
+      "zone": "Humanity / Legal-Political",
+      "desc": "Zaydi theories generally emphasize learned, just Alid leadership and eligibility through Hasan or Husayn; formulations vary, and claims about individual Imams' infallibility differ from Twelver doctrines."
+    }
+  ],
+  "twelverPhases": [
+    {
+      "num": 1,
+      "span": "610 / 632–713",
+      "title": "Proto-Shi'ism",
+      "desc": "Formative Alid loyalties from Medina and Kufa through the martyrdom of Husayn at Karbala (680) and Imam Zayn al-Abidin."
+    },
+    {
+      "num": 2,
+      "span": "713–765",
+      "title": "Imamate Disclosures",
+      "desc": "Articulation of explicit Imami theology, legal principles, and scholarly circles under Imams Muhammad al-Baqir and Ja'far al-Sadiq."
+    },
+    {
+      "num": 3,
+      "span": "765–874",
+      "title": "Multiple Imami Communities",
+      "desc": "Proliferation of competing succession networks (Isma'ilis, Waqifa, Fathiyya, Musawiyya) alongside the Baghdad-Medina-Qum scholars."
+    },
+    {
+      "num": 4,
+      "span": "873–941",
+      "title": "Minor & Major Occultation",
+      "desc": "Mediation through the Four Deputies (874–941) followed by the onset of the Major Occultation (al-Ghayba al-Kubra)."
+    },
+    {
+      "num": 5,
+      "span": "941–1058",
+      "title": "Al-Hayra: Confusion, Rationality & Textualization",
+      "desc": "Buyid-era Baghdad flourishing: al-Kulayni, Ibn Babawayh, al-Shaykh al-Mufid, and al-Tusi canonize hadith and rationalist theology."
+    },
+    {
+      "num": 6,
+      "span": "1058–1300",
+      "title": "Consolidation, Canonization & Systematization",
+      "desc": "Rise of the Hillah school (al-Muhaqqiq al-Hilli, al-'Allama al-Hilli) and Nasir al-Din al-Tusi's philosophical synthesis."
+    },
+    {
+      "num": 7,
+      "span": "1325–1500",
+      "title": "Period of Existential Survival",
+      "desc": "Dispersed Shi'i centers in Jabal 'Amil, Najaf, Bahrain, and Khorasan navigating post-Mongol polities and Sufi-Shi'i convergence."
+    },
+    {
+      "num": 8,
+      "span": "1500s–present",
+      "title": "Safavid Transformations",
+      "desc": "State establishment of Twelver Shi'ism in Iran, the School of Isfahan (Mir Damad, Mulla Sadra), and the triumph of Usuli clerical authority."
+    },
+    {
+      "num": 9,
+      "span": "1500s–present",
+      "title": "South Asian Shi'ism",
+      "desc": "Deccan sultanates (Golconda, Bijapur), Awadh (Lucknow), and vibrant Urdu elegiac, poetic, and Muharram devotional traditions."
+    },
+    {
+      "num": 10,
+      "span": "1979–present",
+      "title": "Iranian Revolution & Shi'i Revival",
+      "desc": "Institutionalization of Wilayat al-Faqih in Iran alongside competing quietist marja'iyya centers in Najaf."
+    },
+    {
+      "num": 11,
+      "span": "2003–present",
+      "title": "Global Shi'i Clusters",
+      "desc": "Post-2003 Iraq, digital transnational networks, diaspora communities in North America and Europe, and plural contemporary identities."
+    }
+  ],
+  "globalPopulations": [
+    {
+      "country": "Indonesia",
+      "lat": -2.5,
+      "lng": 118,
+      "popM": 238.99,
+      "region": "Asia-Pacific",
+      "share": "87.0%",
+      "year": 2020
+    },
+    {
+      "country": "Pakistan",
+      "lat": 30.37,
+      "lng": 69.35,
+      "popM": 226.88,
+      "region": "Asia-Pacific",
+      "share": "96.5%",
+      "year": 2020
+    },
+    {
+      "country": "India",
+      "lat": 20.59,
+      "lng": 78.96,
+      "popM": 213.06,
+      "region": "Asia-Pacific",
+      "share": "15.2%",
+      "year": 2020
+    },
+    {
+      "country": "Bangladesh",
+      "lat": 23.68,
+      "lng": 90.35,
+      "popM": 151.44,
+      "region": "Asia-Pacific",
+      "share": "91.1%",
+      "year": 2020
+    },
+    {
+      "country": "Nigeria",
+      "lat": 9.08,
+      "lng": 8.67,
+      "popM": 119.98,
+      "region": "Sub-Saharan Africa",
+      "share": "56.1%",
+      "year": 2020
+    },
+    {
+      "country": "Egypt",
+      "lat": 26.82,
+      "lng": 30.8,
+      "popM": 104.04,
+      "region": "Middle East-North Africa",
+      "share": "95.2%",
+      "year": 2020
+    },
+    {
+      "country": "Iran",
+      "lat": 32.43,
+      "lng": 53.69,
+      "popM": 87.52,
+      "region": "Asia-Pacific",
+      "share": "99.8%",
+      "year": 2020
+    },
+    {
+      "country": "Turkey",
+      "lat": 38.96,
+      "lng": 35.24,
+      "popM": 83.6,
+      "region": "Asia-Pacific",
+      "share": "97.1%",
+      "year": 2020
+    },
+    {
+      "country": "Sudan",
+      "lat": 12.86,
+      "lng": 30.22,
+      "popM": 46.25,
+      "region": "Middle East-North Africa",
+      "share": "98.9%",
+      "year": 2020
+    },
+    {
+      "country": "Algeria",
+      "lat": 28.03,
+      "lng": 1.66,
+      "popM": 43.33,
+      "region": "Middle East-North Africa",
+      "share": "98.4%",
+      "year": 2020
+    },
+    {
+      "country": "Ethiopia",
+      "lat": 9.14,
+      "lng": 40.49,
+      "popM": 43.1,
+      "region": "Sub-Saharan Africa",
+      "share": "36.2%",
+      "year": 2020
+    },
+    {
+      "country": "Iraq",
+      "lat": 33.22,
+      "lng": 43.68,
+      "popM": 41.91,
+      "region": "Middle East-North Africa",
+      "share": "99.5%",
+      "year": 2020
+    },
+    {
+      "country": "Afghanistan",
+      "lat": 33.94,
+      "lng": 67.71,
+      "popM": 39.02,
+      "region": "Asia-Pacific",
+      "share": "99.9%",
+      "year": 2020
+    },
+    {
+      "country": "Morocco",
+      "lat": 31.79,
+      "lng": -7.09,
+      "popM": 36.47,
+      "region": "Middle East-North Africa",
+      "share": "99.7%",
+      "year": 2020
+    },
+    {
+      "country": "Yemen",
+      "lat": 15.55,
+      "lng": 48.52,
+      "popM": 36.09,
+      "region": "Middle East-North Africa",
+      "share": "99.9%",
+      "year": 2020
+    },
+    {
+      "country": "Uzbekistan",
+      "lat": 41.38,
+      "lng": 64.59,
+      "popM": 32.12,
+      "region": "Asia-Pacific",
+      "share": "95.6%",
+      "year": 2020
+    },
+    {
+      "country": "Saudi Arabia",
+      "lat": 23.89,
+      "lng": 45.08,
+      "popM": 28.73,
+      "region": "Middle East-North Africa",
+      "share": "92.7%",
+      "year": 2020
+    },
+    {
+      "country": "China",
+      "lat": 35.86,
+      "lng": 104.19,
+      "popM": 25.98,
+      "region": "Asia-Pacific",
+      "share": "1.8%",
+      "year": 2020
+    },
+    {
+      "country": "Malaysia",
+      "lat": 4.21,
+      "lng": 101.98,
+      "popM": 21.73,
+      "region": "Asia-Pacific",
+      "share": "64.1%",
+      "year": 2020
+    },
+    {
+      "country": "Tanzania",
+      "lat": -6.37,
+      "lng": 34.89,
+      "popM": 18.21,
+      "region": "Sub-Saharan Africa",
+      "share": "29.9%",
+      "year": 2020
+    },
+    {
+      "country": "Senegal",
+      "lat": 14.5,
+      "lng": -14.45,
+      "popM": 16.38,
+      "region": "Sub-Saharan Africa",
+      "share": "97.6%",
+      "year": 2020
+    },
+    {
+      "country": "Russia",
+      "lat": 55.75,
+      "lng": 49.1,
+      "popM": 11.99,
+      "region": "Europe",
+      "share": "8.2%",
+      "year": 2020
+    },
+    {
+      "country": "France",
+      "lat": 46.23,
+      "lng": 2.21,
+      "popM": 6,
+      "region": "Europe",
+      "share": "9.1%",
+      "year": 2020
+    },
+    {
+      "country": "Germany",
+      "lat": 51.17,
+      "lng": 10.45,
+      "popM": 5.48,
+      "region": "Europe",
+      "share": "6.5%",
+      "year": 2020
+    },
+    {
+      "country": "United Kingdom",
+      "lat": 54,
+      "lng": -2,
+      "popM": 4.29,
+      "region": "Europe",
+      "share": "6.4%",
+      "year": 2020
+    },
+    {
+      "country": "United States",
+      "lat": 39.83,
+      "lng": -98.58,
+      "popM": 4.05,
+      "region": "North America",
+      "share": "1.2%",
+      "year": 2020
+    }
+  ],
+  "selfTypology": [
+    {
+      "group": "Minimalist View",
+      "accent": "#0284c7",
+      "summary": "Locates selfhood in the minimal pre-reflective first-person perspective of conscious experience.",
+      "items": [
+        "Phenomenological self (e.g., Dan Zahavi et al.) — the irreducible 'for-me-ness' of experience."
+      ]
+    },
+    {
+      "group": "The In-Between",
+      "accent": "#0d9488",
+      "summary": "A rich middle spectrum modeling the self through substance, story, embodiment, memory, or brain processes.",
+      "items": [
+        "Substantialist view (enduring soul or metaphysical substance)",
+        "Non-substantialist view (relational or process-based continuity)",
+        "Narrative view (self constituted through autobiographical storytelling)",
+        "Ownership view (agency and appropriation of thoughts/actions)",
+        "Embodied self (cognition rooted in bodily sensation and habit)",
+        "Selves view ('pearl on a string' — episodic conscious selves)",
+        "Neuro-scientific view (emergent neural integration)"
+      ]
+    },
+    {
+      "group": "Maximalist View",
+      "accent": "#d97706",
+      "summary": "Grounds the deepest self in cosmic or divine reality, transcending the narrow ego.",
+      "items": [
+        "Advaita Vedanta (non-dual Atman–Brahman unity)",
+        "Neo-Platonism (ascent of the soul toward the One)",
+        "Sufi / Islamic metaphysics (fana' and baqa' — polishing the heart's mirror toward ultimate reality)"
+      ]
+    },
+    {
+      "group": "No-Self / Fragmented Self",
+      "accent": "#7c3aed",
+      "summary": "Deconstructs the unified self as an illusion, linguistic effect, or shifting bundle of perceptions.",
+      "items": [
+        "Buddhist no-self doctrines (anatta / anatman)",
+        "Bundle theory (e.g., David Hume)",
+        "Analytic denial of enduring personal identity (e.g., Derek Parfit)",
+        "Post-modern varieties (e.g., Lacan, Foucault, Judith Butler et al.)"
+      ]
+    }
+  ],
+  "genealogies": {
+    "qurayshClans": {
+      "name": "Quraysh Tribe (>230 CE)",
+      "sub": "9–14 Clans",
+      "role": "clan",
+      "children": [
+        {
+          "name": "Ka'b (c. 305 CE)",
+          "sub": "Ancestral Patriarch",
+          "role": "ancestor",
+          "children": [
+            {
+              "name": "Murrah (333–393)",
+              "sub": "m. Asma & Hind",
+              "role": "ancestor",
+              "children": [
+                {
+                  "name": "Taym (via Asma)",
+                  "sub": "Banu Taym",
+                  "role": "clan",
+                  "children": [
+                    {
+                      "name": "Abu Bakr (573–634)",
+                      "sub": "1st Rashidun Caliph",
+                      "role": "sunni"
+                    }
+                  ]
+                },
+                {
+                  "name": "Yaqazah (via Asma)",
+                  "sub": "Makhzum / Maternal Link",
+                  "role": "clan"
+                },
+                {
+                  "name": "Kilab (via Hind)",
+                  "sub": "Meccan Lineage",
+                  "role": "ancestor",
+                  "children": [
+                    {
+                      "name": "Qusayy (400–480)",
+                      "sub": "Unifier of Mecca",
+                      "role": "ancestor",
+                      "children": [
+                        {
+                          "name": "Hashim (464–497)",
+                          "sub": "Banu Hashim",
+                          "role": "hashim",
+                          "children": [
+                            {
+                              "name": "Muhammad (570–632)",
+                              "sub": "Prophet of Islam",
+                              "role": "prophet"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Adi (333–393)",
+              "sub": "Banu Adi",
+              "role": "clan",
+              "children": [
+                {
+                  "name": "Umar (583–644)",
+                  "sub": "2nd Rashidun Caliph",
+                  "role": "sunni"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "abdManafSplit": {
+      "name": "Abd Manaf (446–500)",
+      "sub": "Key Dynastic Fork",
+      "role": "ancestor",
+      "children": [
+        {
+          "name": "'Abd Shams (b. 469)",
+          "sub": "Umayyad Branch",
+          "role": "umayyad",
+          "children": [
+            {
+              "name": "Abu Sufyan (565–653)",
+              "sub": "Meccan Leader",
+              "role": "umayyad",
+              "children": [
+                {
+                  "name": "Mu'awiya (600–680)",
+                  "sub": "Founder of Umayyad Caliphate",
+                  "role": "umayyad",
+                  "children": [
+                    {
+                      "name": "Sufyanids (661–684)",
+                      "sub": "Mu'awiya I, Yazid I, Mu'awiya II",
+                      "role": "umayyad"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Marwan (623–685)",
+              "sub": "Marwanid Line",
+              "role": "umayyad",
+              "children": [
+                {
+                  "name": "Marwanids (684–1025)",
+                  "sub": "Damascus & Cordoba Umayyads",
+                  "role": "umayyad"
+                }
+              ]
+            },
+            {
+              "name": "Uthman (573–656)",
+              "sub": "3rd Rashidun Caliph",
+              "role": "sunni"
+            }
+          ]
+        },
+        {
+          "name": "Hashim (469–497)",
+          "sub": "Banu Hashim (via 'Abd al-Muttalib)",
+          "role": "hashim",
+          "children": [
+            {
+              "name": "Abu Talib (535–619)",
+              "sub": "Protector of Muhammad",
+              "role": "hashim",
+              "children": [
+                {
+                  "name": "Ali (600–661)",
+                  "sub": "4th Caliph / 1st Imam",
+                  "role": "shia",
+                  "children": [
+                    {
+                      "name": "Ahl al-Bayt Imams (600–941)",
+                      "sub": "via Ali & Fatima",
+                      "role": "shia"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Abdallah (546–570)",
+              "sub": "Father of the Prophet",
+              "role": "hashim",
+              "children": [
+                {
+                  "name": "Muhammad (570–632)",
+                  "sub": "Prophet of Islam",
+                  "role": "prophet",
+                  "children": [
+                    {
+                      "name": "Fatima (605–632)",
+                      "sub": "m. Ali ibn Abi Talib",
+                      "role": "shia"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Al-Abbas (565–653)",
+              "sub": "Abbasid Line",
+              "role": "abbasid",
+              "children": [
+                {
+                  "name": "As-Saffah (721–754)",
+                  "sub": "1st Abbasid Caliph",
+                  "role": "abbasid",
+                  "children": [
+                    {
+                      "name": "Abbasids (750–1258)",
+                      "sub": "Baghdad Caliphate",
+                      "role": "abbasid"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "alidEarly": {
+      "name": "Ali (600–661) & Ahl al-Bayt",
+      "sub": "m. Fatima (605–632) & Khawlah bint Ja'far",
+      "role": "shia",
+      "children": [
+        {
+          "name": "Hasan (625–679)",
+          "sub": "2nd Imam (via Fatima)",
+          "role": "shia",
+          "children": [
+            {
+              "name": "Hasanids",
+              "sub": "Activist Medinan Line",
+              "role": "clan",
+              "children": [
+                {
+                  "name": "Muhammad al-Nafs al-Zakiyya & Ibrahim (762–763)",
+                  "sub": "Revolt vs. Abbasids",
+                  "role": "clan"
+                },
+                {
+                  "name": "Al-Husayn of Fakhkh (786)",
+                  "sub": "Idrisid / Zaydi Links",
+                  "role": "clan"
+                },
+                {
+                  "name": "Zanj Rebellion Claims (869–883)",
+                  "sub": "Southern Iraq Uprising",
+                  "role": "clan"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Husayn (626–680)",
+          "sub": "3rd Imam — Karbala (via Fatima)",
+          "role": "shia",
+          "children": [
+            {
+              "name": "Ali Zayn al-Abidin (659–713)",
+              "sub": "4th Imam",
+              "role": "shia",
+              "children": [
+                {
+                  "name": "Zayd (695–740)",
+                  "sub": "via Jayda al-Sindhi → Zaydiyyah",
+                  "role": "sunni",
+                  "children": [
+                    {
+                      "name": "Yahya & Zaydi Imams (d. 860+)",
+                      "sub": "Tabaristan & Yemen",
+                      "role": "sunni"
+                    }
+                  ]
+                },
+                {
+                  "name": "Muhammad al-Baqir (677–733)",
+                  "sub": "5th Imam (via Fatima bint Hasan)",
+                  "role": "shia",
+                  "children": [
+                    {
+                      "name": "Ja'far al-Sadiq (702–765)",
+                      "sub": "6th Imam — Pivotal Hub (see Tree 2)",
+                      "role": "prophet"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muhammad ibn al-Hanafiyyah (637–700)",
+          "sub": "via Khawlah bint Ja'far",
+          "role": "abbasid",
+          "children": [
+            {
+              "name": "Mukhtar (622–687) & Kaysanites",
+              "sub": "Early Messianic Mahdism",
+              "role": "abbasid"
+            },
+            {
+              "name": "Abu Hashim (d. 716)",
+              "sub": "Transferred Testament (Wasiyya)",
+              "role": "abbasid",
+              "children": [
+                {
+                  "name": "Wasil ibn Ata (700–748)",
+                  "sub": "Link to Early Mu'tazila",
+                  "role": "sunni"
+                },
+                {
+                  "name": "Muhammad ibn al-Abbas (680–744)",
+                  "sub": "Hashimiyya Da'wa → Abbasids",
+                  "role": "abbasid",
+                  "children": [
+                    {
+                      "name": "As-Saffah (722–754) & Al-Mahdi (745–785)",
+                      "sub": "Abbasid Revolution (750 CE)",
+                      "role": "abbasid"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "jafarBranching": {
+      "name": "Ja'far al-Sadiq (702–765)",
+      "sub": "6th Imam — Major Succession Divergence",
+      "role": "prophet",
+      "children": [
+        {
+          "name": "Abdullah al-Aftah (718–766)",
+          "sub": "via Fatima",
+          "role": "clan",
+          "children": [
+            {
+              "name": "Al-Fathiyya",
+              "sub": "Historical Early Imami Group",
+              "role": "clan"
+            }
+          ]
+        },
+        {
+          "name": "Isma'il (719–762)",
+          "sub": "via Fatima",
+          "role": "sunni",
+          "children": [
+            {
+              "name": "Isma'ilis (Seveners)",
+              "sub": "Fatimid & Esoteric Branches",
+              "role": "sunni",
+              "children": [
+                {
+                  "name": "Qaramita (9th–10th c.)",
+                  "sub": "Eastern Arabian Movement",
+                  "role": "clan"
+                },
+                {
+                  "name": "Nizari Isma'ilis",
+                  "sub": "Alamut → Aga Khan Lineage",
+                  "role": "sunni"
+                },
+                {
+                  "name": "Druze (11th c.)",
+                  "sub": "Post-Fatimid Offshoot (al-Hakim)",
+                  "role": "clan"
+                },
+                {
+                  "name": "Musta'li → Tayyibi → Bohras",
+                  "sub": "Dawoodi, Sulaimani, Alavi",
+                  "role": "sunni"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Musa al-Kazim (745–799)",
+          "sub": "via Hamidah — 7th Twelver Imam",
+          "role": "shia",
+          "children": [
+            {
+              "name": "The Waqifa (Stoppers)",
+              "sub": "Stopped Imamate at Musa",
+              "role": "clan"
+            },
+            {
+              "name": "Ali al-Rida (765–818)",
+              "sub": "8th Imam (→ Jawad → Hadi)",
+              "role": "shia",
+              "children": [
+                {
+                  "name": "Hasan al-Askari (846–874)",
+                  "sub": "11th Imam",
+                  "role": "shia",
+                  "children": [
+                    {
+                      "name": "Ibn Nusayr → Alawites",
+                      "sub": "Esoteric Bab Lineage",
+                      "role": "abbasid"
+                    },
+                    {
+                      "name": "Ja'farites / Muhammadiyya",
+                      "sub": "Alternate 874 Claims",
+                      "role": "clan"
+                    },
+                    {
+                      "name": "4 Deputies (874–941)",
+                      "sub": "Minor Occultation",
+                      "role": "shia",
+                      "children": [
+                        {
+                          "name": "Twelver Shi'ism (Ithna 'Ashari)",
+                          "sub": "Usuli, Akhbari & Shaykhi Schools",
+                          "role": "shia"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muhammad al-Dibaj (746–815)",
+          "sub": "via Hamidah",
+          "role": "clan",
+          "children": [
+            {
+              "name": "Shumaytiyyah",
+              "sub": "Minor Early Branch",
+              "role": "clan"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "populationMeta": {
+    "year": 2020,
+    "globalM": 2022.59,
+    "regions": [
+      {
+        "name": "Asia-Pacific",
+        "popM": 1187.66
+      },
+      {
+        "name": "Middle East-North Africa",
+        "popM": 414.11
+      },
+      {
+        "name": "Sub-Saharan Africa",
+        "popM": 368.64
+      },
+      {
+        "name": "Europe",
+        "popM": 45.51
+      },
+      {
+        "name": "North America",
+        "popM": 5.91
+      },
+      {
+        "name": "Latin America-Caribbean",
+        "popM": 0.75
+      }
+    ],
+    "source": "Pew Research Center, Religious Composition by Country (2010–2070), 2020 estimates originally published June 9, 2025; table updated November 18, 2026.",
+    "url": "https://www.pewresearch.org/feature/religious-composition-by-country-2010-2070/",
+    "method": "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/"
+  },
+  "affiliationExamples": [
+    {
+      "name": "Sunni legal–spiritual affiliation",
+      "items": [
+        "Sunni · communal tradition",
+        "Hanafi · jurisprudence",
+        "Maturidi · theology",
+        "Chishti · spiritual lineage"
+      ],
+      "detail": "An illustrative combination, not a profile of every Hanafi or Chishti."
+    },
+    {
+      "name": "Twelver scholarly affiliation",
+      "items": [
+        "Twelver · communal tradition",
+        "Jaʿfari · jurisprudence",
+        "Imami kalām · theology",
+        "Usuli · epistemic orientation"
+      ],
+      "detail": "Illustrates distinctions among categories within Twelver scholarship."
+    },
+    {
+      "name": "Sunni legal–theological affiliation",
+      "items": [
+        "Sunni · communal tradition",
+        "Shafiʿi · jurisprudence",
+        "Ashʿari · theology",
+        "Qadiriyya · spiritual lineage"
+      ],
+      "detail": "A possible combination; individual affiliation and practice are not inferred."
+    }
+  ],
+  "references": [
+    {
+      "id": "geertz",
+      "type": "Academic background",
+      "title": "Clifford Geertz, The Interpretation of Cultures (1973)",
+      "url": "https://www.hachettebookgroup.com/titles/clifford-geertz/the-interpretation-of-cultures/9780465093564/",
+      "note": "Interpretive anthropology and thick description; the source edition and passage should be checked before quoting."
+    },
+    {
+      "id": "identity",
+      "type": "Survey research",
+      "title": "Pew Research Center, Religious Affiliation (2012)",
+      "url": "https://www.pewresearch.org/religion/2012/08/09/the-worlds-muslims-unity-and-diversity-1-religious-affiliation/",
+      "note": "Evidence on Muslim self-identification and overlapping Sufi affiliations."
+    },
+    {
+      "id": "boundaries",
+      "type": "Survey research",
+      "title": "Pew Research Center, Boundaries of Muslim Identity (2012)",
+      "url": "https://www.pewresearch.org/religion/2012/08/09/the-worlds-muslims-unity-and-diversity-5-religious-identity/",
+      "note": "Cross-national variation in criteria for Muslim belonging."
+    },
+    {
+      "id": "donner",
+      "type": "Academic background",
+      "title": "Fred M. Donner, Muhammad and the Believers (2010)",
+      "url": "https://nes.princeton.edu/publications/muhammad-and-believers-origins-islam",
+      "note": "An influential interpretation of early Islam as a community of believers; one historical argument, not unanimous consensus."
+    },
+    {
+      "id": "donnerHist",
+      "type": "Academic background",
+      "title": "Fred M. Donner, Modern Approaches to Early Islamic History (2010)",
+      "url": "https://www.cambridge.org/core/books/abs/new-cambridge-history-of-islam/modern-approaches-to-early-islamic-history/AA34BEBB7E27CE4AA2DD10923D9C8234",
+      "note": "Historiographical traditions and source criticism."
+    },
+    {
+      "id": "donnerNarr",
+      "type": "Academic background",
+      "title": "Fred M. Donner, Narratives of Islamic Origins: The Contours of the Early Islamic Historiographical Tradition",
+      "url": "https://www.cambridge.org/core/books/abs/narratives-of-islamic-origins/contours-of-the-early-islamic-historiographical-tradition/66B47AA89EF09CCF21E679CDC0C4D851",
+      "note": "Relationship between later compilations and earlier transmitted material."
+    },
+    {
+      "id": "birmingham",
+      "type": "Material evidence",
+      "title": "University of Birmingham, Birmingham Qurʾan: Conservation and Research",
+      "url": "https://www.birmingham.ac.uk/facilities/cadbury/birmingham-quran-mingana-collection/birmingham-quran/research-and-conservation",
+      "note": "Radiocarbon range 568–645 CE dates the parchment, not the application of ink."
+    },
+    {
+      "id": "inscriptions",
+      "type": "Material evidence",
+      "title": "Sheila Blair and Jonathan Bloom, Inscriptions in Art and Architecture",
+      "url": "https://www.cambridge.org/core/books/abs/cambridge-companion-to-the-quran/inscriptions-in-art-and-architecture/8B94B2FEC63E14A8447547668BCE0FED",
+      "note": "Early Qurʾanic inscriptions, including the Dome of the Rock (691–692 CE)."
+    },
+    {
+      "id": "madelung",
+      "type": "Academic background",
+      "title": "Wilferd Madelung, The Succession to Muhammad (1997)",
+      "url": "https://www.cambridge.org/core/books/the-succession-to-muhammad/1F8CA4D35B362EF97EE20004F53763B2",
+      "note": "A major historical interpretation of the disputed early succession; it is not the source of the four-pole classroom typology."
+    },
+    {
+      "id": "andani",
+      "type": "Adapted academic source",
+      "title": "Khalil Andani, Revelation in Islam: Qurʾanic, Sunni, and Shiʿi Ismaili Perspectives (2019)",
+      "url": "https://dash.harvard.edu/entities/publication/7ea358aa-1a15-4b26-b46e-7c5a6d3dbfb6",
+      "note": "The atlas’s existing revelation diagrams are adapted from this dissertation; available through Harvard’s repository."
+    },
+    {
+      "id": "hadith",
+      "type": "Academic reference",
+      "title": "Encyclopaedia Iranica, Hadith in Shiʿism",
+      "url": "https://www.iranicaonline.org/articles/hadith-ii/",
+      "note": "History of the Imami hadith collections and their relation to jurisprudence."
+    },
+    {
+      "id": "imams",
+      "type": "Academic reference",
+      "title": "Encyclopaedia Iranica, Imams in Twelver Shiʿa Islam",
+      "url": "https://www.iranicaonline.org/articles/imams-shiism-crossref/",
+      "note": "Background on Imami traditions of authority."
+    },
+    {
+      "id": "ismaili",
+      "type": "Academic reference",
+      "title": "Encyclopaedia Iranica, The Imamate in Ismailism",
+      "url": "https://www.iranicaonline.org/articles/ismailism-xvii-the-imamate-in-ismailism/",
+      "note": "Ismaʿili conceptions of the institution of the Imamate."
+    },
+    {
+      "id": "ghulat",
+      "type": "Academic reference",
+      "title": "Encyclopaedia Iranica, Gholāt",
+      "url": "https://www.iranicaonline.org/articles/golat/",
+      "note": "Historical heresiographical label and its contested theological usage."
+    },
+    {
+      "id": "ijtihad",
+      "type": "Academic reference",
+      "title": "Encyclopaedia Iranica, Ijtihād",
+      "url": "https://www.iranicaonline.org/articles/ejtehad/",
+      "note": "Legal reasoning and its development in Islamic jurisprudence."
+    },
+    {
+      "id": "philosophy",
+      "type": "Academic reference",
+      "title": "Stanford Encyclopedia of Philosophy, Arabic and Islamic Natural Philosophy and Natural Science",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-natural/",
+      "note": "Relations between kalām and falsafa, including their different conceptions of nature and causality."
+    },
+    {
+      "id": "self",
+      "type": "Academic reference",
+      "title": "Stanford Encyclopedia of Philosophy, Self-Consciousness",
+      "url": "https://plato.stanford.edu/entries/self-consciousness/",
+      "note": "Background on philosophical distinctions in self-awareness; the particular typology here is a teaching synthesis."
+    },
+    {
+      "id": "pew",
+      "type": "Demographic data",
+      "title": "Pew Research Center, Religious Composition by Country, 2010–2070 (2026 table; 2020 estimates published in 2025)",
+      "url": "https://www.pewresearch.org/feature/religious-composition-by-country-2010-2070/",
+      "note": "Rounded 2020 counts and percentages, selected 26 countries. The regional summary uses Pew’s region definitions."
+    },
+    {
+      "id": "pewmethod",
+      "type": "Methodology",
+      "title": "Pew Research Center, Global Religious Change Methodology (2025)",
+      "url": "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+      "note": "Estimation methods and uncertainty; estimates are not exact censuses of all believers."
+    }
+  ],
+  "visualMethods": [
+    [
+      "maxims-grid",
+      "Interpretive framing",
+      "The maxims are teaching principles. Translations and attributed sayings are retained from the original course material; exact editions and passage references have not been fully collated.",
+      [
+        "geertz"
+      ]
+    ],
+    [
+      "sect-overview-grid",
+      "Editorial classification",
+      "These axes overlap. Illustrative examples are possible affiliations, not fixed packages or membership assignments. Historical connections are distinguished from present-day self-identification.",
+      [
+        "identity",
+        "boundaries",
+        "ijtihad",
+        "andani"
+      ]
+    ],
+    [
+      "perception-stage",
+      "Classroom illustration",
+      "Aspect-seeing and the source audit are teaching analogies, not psychological measurements of belief. Qurʾan 3:66 is a textual prompt; translations vary by edition.",
+      [
+        "geertz",
+        "identity"
+      ]
+    ],
+    [
+      "boundary-cases-grid",
+      "Classroom boundary cases",
+      "The prompts invite examination of identity claims and the criteria by which others include or exclude a person; the votes are private local seminar responses, not adjudications of anyone’s faith.",
+      [
+        "boundaries",
+        "identity"
+      ]
+    ],
+    [
+      "sources-catalog-grid",
+      "Historical method",
+      "Texts, manuscripts, inscriptions, artifacts and non-Muslim accounts are different kinds of evidence. Their survival, dating, authorship, and purpose require independent scrutiny.",
+      [
+        "donnerHist",
+        "donnerNarr",
+        "birmingham",
+        "inscriptions"
+      ]
+    ],
+    [
+      "sources-timeline-svg",
+      "Dating and transmission",
+      "An event date, compiler's death, estimated composition and manuscript date are not interchangeable. The plotted interval cannot establish a report's age or reliability.",
+      [
+        "donnerNarr",
+        "birmingham",
+        "inscriptions",
+        "hadith"
+      ]
+    ],
+    [
+      "western-phases-grid",
+      "Editorial periodization",
+      "The eight approaches are an analytical teaching sequence; they overlap historically and should not be read as universally accepted stages.",
+      [
+        "donnerHist"
+      ]
+    ],
+    [
+      "arabia-map",
+      "Historical reconstruction",
+      "The map is schematic, showing selected sites and regional contexts with contemporary basemap boundaries for orientation. Social and religious institutions are summarized from lecture material, not a census.",
+      [
+        "donner",
+        "donnerHist"
+      ]
+    ],
+    [
+      "quraysh-tree-svg",
+      "Genealogical reconstruction",
+      "Kinship and later political lineages are simplified. A tree may represent descent, affiliation or a claim to succession; these are not equivalent relations.",
+      [
+        "madelung",
+        "donner"
+      ]
+    ],
+    [
+      "prophetic-timeline-grid",
+      "Traditional chronology",
+      "Dates and episodes follow a teaching chronology drawn from traditional biographical accounts. Some exact dating and interpretations remain debated.",
+      [
+        "donner",
+        "donnerHist"
+      ]
+    ],
+    [
+      "decision-tree-wrap",
+      "Analytical exercise",
+      "Hypotheses are seminar thought experiments about historical and theological interpretation; a decision path is not proof of prophetic or metaphysical claims.",
+      [
+        "donnerHist",
+        "andani"
+      ]
+    ],
+    [
+      "din-rings-svg",
+      "Comparative model",
+      "The concentric model is a teaching analogy for Islam, iman and ihsan; the dimensions and roles overlap and vary among traditions.",
+      [
+        "andani",
+        "identity"
+      ]
+    ],
+    [
+      "saqifah-matrix-wrap",
+      "Author’s ideal types",
+      "These four poles are a teaching comparison of possible retrospective narratives, not a comprehensive account of actual Sunni or Shiʿi communities. Some historic terms are polemical; the allegations in the cells are attributed perspectives and are not settled historical findings.",
+      [
+        "madelung",
+        "donnerHist"
+      ]
+    ],
+    [
+      "sunni-comp-grid",
+      "Institutional typology",
+      "The categories organize institutions and scholarly lineages; chronology and affiliation do not imply every figure held identical beliefs.",
+      [
+        "ijtihad",
+        "andani",
+        "philosophy"
+      ]
+    ],
+    [
+      "revelation-stage",
+      "Adapted scholarship",
+      "The diagrams are adapted models, not verbatim quotations or an exhaustive representation of Sunni theology.",
+      [
+        "andani",
+        "birmingham"
+      ]
+    ],
+    [
+      "kf-stage",
+      "Analytical periodization",
+      "Rivalry and synthesis describe broad intellectual tendencies; earlier and later interactions varied.",
+      [
+        "philosophy",
+        "andani"
+      ]
+    ],
+    [
+      "shia-tree-svg",
+      "Genealogical and institutional reconstruction",
+      "Branching patterns are schematic; political succession, genealogical descent and doctrinal differentiation do not always coincide.",
+      [
+        "imams",
+        "ismaili",
+        "madelung"
+      ]
+    ],
+    [
+      "spectrum-bar-track",
+      "Author’s qualitative spectrum",
+      "Positions represent approximate interpretive choices, not scores, measurements, a ranking of legitimacy, or a universal scale. Named communities and disputed heresiographical labels are heterogeneous.",
+      [
+        "ghulat",
+        "imams",
+        "ismaili",
+        "andani"
+      ]
+    ],
+    [
+      "twelver-phases-grid",
+      "Editorial periodization",
+      "This eleven-phase chronology is a teaching synthesis. Consult the companion Shiʿi Atlas for longer historical narratives, profiles and sources.",
+      [
+        "imams",
+        "hadith",
+        "ijtihad"
+      ]
+    ],
+    [
+      "shia-revelation-grid",
+      "Adapted scholarship",
+      "These are comparative reconstructions of specific historical theological discourses, not claims about all modern Shiʿi believers.",
+      [
+        "andani",
+        "ismaili"
+      ]
+    ],
+    [
+      "world-map",
+      "Demographic estimates",
+      "2020 estimates from Pew's public country table. Markers represent selected national Muslim population counts and are not the complete worldwide dataset. Region shares use Pew’s worldwide totals, not the sum of displayed markers.",
+      [
+        "pew",
+        "pewmethod"
+      ]
+    ],
+    [
+      "self-typology-grid",
+      "Teaching synthesis",
+      "The selfhood categories are comparative philosophical heuristics, not equivalent concepts across traditions. Course lecture typology retained; exact original table citation remains to be collated.",
+      [
+        "self",
+        "philosophy"
+      ]
+    ]
+  ]
+}
